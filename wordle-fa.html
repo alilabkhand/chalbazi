@@ -251,7 +251,7 @@
         @keyframes winBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px) scale(1.05); } 70% { transform: translateY(2px); } }
         @keyframes shakeRow { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
 
-        /* کیبورد ۲۱ حرفی پویا و خوش‌دست (۳ ردیف ۷تایی + پاک کردن) */
+        /* کیبورد ۲۱ حرفی پویا و خوش‌دست */
         .keyboard {
             direction: ltr;
             display: flex;
@@ -664,6 +664,7 @@
     var BOT_MINIAPP_URL = 'https://t.me/Chalbazibot/chalbazi';
     var CLEAN_DB = FIREBASE_DB_URL.replace(/\/+$/, '');
     var WORDLE_BOARD_PATH = CLEAN_DB + '/wordleFaLeaderboard';
+    var STRICT_FIVE_RE = /^[ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی]{5}$/;
 
     function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -700,6 +701,10 @@
             .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/آ/g, 'ا').replace(/أ/g, 'ا').replace(/إ/g, 'ا').replace(/ة/g, 'ه');
     };
     var standaloneCheckFn = window.isStandalonePersianWord || function() { return true; };
+
+    function isExactFivePersian(w) {
+        return typeof w === 'string' && w.length === 5 && STRICT_FIVE_RE.test(w);
+    }
 
     // ==================== افکت صوتی ====================
     var audioCtx = null;
@@ -741,10 +746,23 @@
         }
     }
 
-    // ==================== بانک کلمات هدف (مستقل) و دیکشنری حدس ====================
-    var TARGET_POOL = (typeof WORDLE_TARGET_WORDS !== 'undefined' && Array.isArray(WORDLE_TARGET_WORDS) && WORDLE_TARGET_WORDS.length > 0)
-        ? WORDLE_TARGET_WORDS.slice()
-        : ["ستاره","باران","پرنده","لبخند","پنجره","الماس","فانوس","پاییز","زمستان","جنگل"];
+    // ==================== بانک کلمات هدف (تضمین دقیق ۵ حرفی) و دیکشنری حدس ====================
+    var FALLBACK_FIVE = ["ستاره","باران","پرنده","لبخند","پنجره","الماس","فانوس","پاییز","جنگل"];
+    var RAW_POOL = (typeof WORDLE_TARGET_WORDS !== 'undefined' && Array.isArray(WORDLE_TARGET_WORDS) && WORDLE_TARGET_WORDS.length > 0)
+        ? WORDLE_TARGET_WORDS
+        : FALLBACK_FIVE;
+
+    var TARGET_POOL = Array.from(new Set(
+        RAW_POOL
+            .map(function(w) { return normalizeFn(w); })
+            .filter(function(w) {
+                return isExactFivePersian(w) && standaloneCheckFn(w);
+            })
+    ));
+
+    if (TARGET_POOL.length === 0) {
+        TARGET_POOL = FALLBACK_FIVE.slice();
+    }
 
     var VALID_GUESS_SET = new Set(TARGET_POOL);
 
@@ -757,7 +775,7 @@
                 if (typeof BIG_PERSIAN_DICT !== 'undefined' && Array.isArray(BIG_PERSIAN_DICT)) {
                     for (var i = 0; i < BIG_PERSIAN_DICT.length; i++) {
                         var nw = normalizeFn(BIG_PERSIAN_DICT[i]);
-                        if (nw.length === 5 && standaloneCheckFn(nw)) {
+                        if (isExactFivePersian(nw) && standaloneCheckFn(nw)) {
                             VALID_GUESS_SET.add(nw);
                         }
                     }
@@ -789,13 +807,12 @@
         tileEls.push(rowTiles);
     }
 
-    // ==================== کیبورد ۲۱ حرفی پویا (حذف ۱۰ حرف غیرمرتبط در هر دست) ====================
+    // ==================== کیبورد ۲۱ حرفی پویا ====================
     var ALL_FA_LETTERS = [
         'ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج',
         'ش','س','ی','ب','ل','ا','ت','ن','م','ک','گ',
         'ظ','ط','ز','ر','ذ','د','پ','و','چ','ژ'
     ];
-    // حروف پرکاربرد همیشه حفظ می‌شوند تا کیبورد دست را لو ندهد
     var CORE_KEEP_LETTERS = ['ا','ر','ن','م','ی','د','س','ت','ب','ک','ل','و','ه','ش','گ'];
     var keyBtns = {};
 
@@ -818,14 +835,12 @@
         var mustKeep = new Set();
         for (var i = 0; i < wordStr.length; i++) mustKeep.add(wordStr[i]);
 
-        // کاندیداهای حذف (۱۰ حرف از میان حروفی که نه در کلمه هدف هستند و نه جزو هسته پرکاربرد)
         var removable = ALL_FA_LETTERS.filter(function(ch) {
             return !mustKeep.has(ch) && CORE_KEEP_LETTERS.indexOf(ch) === -1;
         });
         removable.sort(function() { return rng() - 0.5; });
 
         var dropped = new Set(removable.slice(0, 10));
-        // اگر هنوز بیش از ۲۲ حرف باقی مانده، از حروف غیرهدف دیگر تا رسیدن به ۲۲ حرف کم می‌کنیم
         if (ALL_FA_LETTERS.length - dropped.size > 22) {
             var extraRem = ALL_FA_LETTERS.filter(function(ch) { return !mustKeep.has(ch) && !dropped.has(ch); });
             extraRem.sort(function() { return rng() - 0.5; });
@@ -834,7 +849,6 @@
             }
         }
 
-        // حفظ ترتیب استاندارد چیدمان فارسی روی کیبورد خلوت‌شده
         var activeLetters = ALL_FA_LETTERS.filter(function(ch) { return !dropped.has(ch); });
         var rowsSplit = [
             activeLetters.slice(0, 8),
@@ -875,7 +889,7 @@
     var bestStreak = Number(safeGet(storeKey('best'), '0')) || 0;
     var totalWins = Number(safeGet(storeKey('wins'), '0')) || 0;
 
-    var playMode = 'endless'; // 'endless' | 'daily' | 'duel'
+    var playMode = 'endless';
     var duelRoomCode = '';
     var duelStartTime = 0;
     var duelPollTimer = null;
@@ -914,15 +928,22 @@
         return tehran.getUTCFullYear() + '-' + (tehran.getUTCMonth() + 1) + '-' + tehran.getUTCDate();
     }
 
+    function ensureFiveTarget(cand) {
+        var norm = normalizeFn(cand);
+        if (isExactFivePersian(norm)) return norm;
+        return TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
+    }
+
     function pickEndlessWord() {
         var recent = [];
         try { recent = JSON.parse(safeGet(storeKey('recent'), '[]')); } catch (e) {}
         if (!Array.isArray(recent)) recent = [];
         var chosen = TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
-        for (var i = 0; i < 50; i++) {
+        for (var i = 0; i < 60; i++) {
             var cand = TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
             if (recent.indexOf(cand) === -1) { chosen = cand; break; }
         }
+        chosen = ensureFiveTarget(chosen);
         recent.push(chosen);
         if (recent.length > 90) recent = recent.slice(-90);
         safeSet(storeKey('recent'), JSON.stringify(recent));
@@ -932,11 +953,11 @@
     function pickDailyWord(dayKey) {
         var rng = seededRandom('chalbazi_daily_' + dayKey);
         var idx = Math.floor(rng() * TARGET_POOL.length);
-        return TARGET_POOL[idx];
+        return ensureFiveTarget(TARGET_POOL[idx]);
     }
 
     function resetBoardVisuals(wordStr, kbSeed) {
-        targetWord = wordStr;
+        targetWord = ensureFiveTarget(wordStr);
         currentRow = 0;
         currentGuess = [];
         guessResults = [];
@@ -959,7 +980,7 @@
                 t.removeAttribute('data-hint');
             }
         }
-        buildDynamicKeyboard(wordStr, kbSeed);
+        buildDynamicKeyboard(targetWord, kbSeed);
         updateHintUI();
         updateSubmitBtn();
     }
@@ -987,7 +1008,6 @@
             document.getElementById('sub-banner-text').textContent = '📅 کلمه روزانه مشترک کل کانال @chalbazi (' + dayKey + ')';
             resetBoardVisuals(dWord, 'daily_kb_' + dayKey);
 
-            // اگر امروز قبلاً این مرحله را بازی کرده، وضعیتش را نشان بده
             var savedDaily = null;
             try { savedDaily = JSON.parse(safeGet(storeKey('daily_' + dayKey), 'null')); } catch (e) {}
             if (savedDaily && savedDaily.done) {
@@ -1011,7 +1031,7 @@
         btn.textContent = '⏳ در حال ساخت دوئل...';
         try {
             var code = String(Math.floor(1000 + Math.random() * 9000));
-            var word = TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
+            var word = ensureFiveTarget(TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)]);
             var payload = {
                 code: code,
                 word: word,
@@ -1253,7 +1273,6 @@
                 var rowPoints = [60, 50, 40, 30, 25, 20];
                 var basePts = rowPoints[rowIdx] || 20;
 
-                // نشان نابغه: حل در تلاش ۱ تا ۳ بدون استفاده از راهنما = امتیاز ۲ برابر
                 isGeniusWin = (!usedHintThisRound && rowIdx <= 2);
                 if (isGeniusWin) basePts *= 2;
 
@@ -1348,7 +1367,7 @@
             var html = '';
             for (var i = 0; i < arr.length; i++) {
                 var p = arr[i];
-                var m = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i + 2 ? '🥉' : (i + 1) + '.'));
+                var m = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
                 var st = p.won ? (p.tries + '/6 (' + p.seconds + 'ث)') : 'ناموفق';
                 html += '<div class="lb-row' + (p.id === user.id ? ' me' : '') + '"><span>' + m + ' ' + p.name + '</span><strong style="color:#53B848;">' + st + '</strong></div>';
             }
@@ -1397,8 +1416,9 @@
             desc.textContent = 'دوباره تلاش کن و رکوردت رو بزن!';
         }
 
+        var safeAnswer = ensureFiveTarget(targetWord);
         var ansHtml = '';
-        for (var i = 0; i < targetWord.length; i++) ansHtml += '<div class="ans-box">' + targetWord[i] + '</div>';
+        for (var i = 0; i < 5; i++) ansHtml += '<div class="ans-box">' + safeAnswer[i] + '</div>';
         document.getElementById('res-answer').innerHTML = ansHtml;
         document.getElementById('m-cur-streak').textContent = curStreak;
         document.getElementById('m-best-streak').textContent = bestStreak;
@@ -1488,7 +1508,6 @@
         if (ch.length === 1 && keyBtns[ch]) onLetterInput(ch);
     });
 
-    // همگام‌سازی رکورد کاربر و بررسی ورود از لینک دوئل گروهی
     fetch(WORDLE_BOARD_PATH + '/' + user.id + '.json')
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(remote) {
