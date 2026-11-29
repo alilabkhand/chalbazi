@@ -124,7 +124,7 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
-            padding: 4px 9px;
+            padding: 4px 8px;
             font-size: 11px;
             font-weight: 700;
             color: #E4E4E7;
@@ -136,17 +136,21 @@
             margin-bottom: 3px;
         }
 
+        .sub-banner-actions { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+
         .mini-pill-btn {
             background: linear-gradient(135deg, #8B5CF6, #EC4899);
             border: none;
             color: #fff;
             border-radius: 8px;
-            padding: 4px 9px;
+            padding: 4px 8px;
             font-size: 10px;
             font-weight: 900;
             cursor: pointer;
             flex-shrink: 0;
         }
+
+        .mini-pill-btn.secondary { background: #3F3F46; }
 
         /* رادار زنده رقیب‌ها در حالت دوئل گروهی */
         .duel-radar {
@@ -163,10 +167,10 @@
             background: #1E1E22;
             border: 1px solid rgba(167, 139, 250, 0.35);
             border-radius: 10px;
-            padding: 4px 8px;
+            padding: 3px 8px;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             font-size: 10px;
             font-weight: 700;
             color: #F4F4F5;
@@ -180,10 +184,10 @@
         .lights-mini {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             direction: ltr;
             font-weight: 900;
-            font-size: 10px;
+            font-size: 9.5px;
         }
         .l-g { color: #4ADE80; }
         .l-y { color: #FBBF24; }
@@ -231,9 +235,9 @@
 
         .board.duel-layout {
             width: 100%;
-            max-width: 380px;
+            max-width: 410px;
             aspect-ratio: auto;
-            height: min(295px, calc(100dvh - 340px));
+            height: min(305px, calc(100dvh - 340px));
         }
 
         .board-row-wrap {
@@ -256,56 +260,43 @@
 
         .row-rival-slot {
             display: none;
-            width: 112px;
+            width: 132px;
             height: 100%;
             flex-shrink: 0;
             flex-direction: column;
             justify-content: center;
             align-items: stretch;
             gap: 2px;
+            overflow-y: auto;
+            scrollbar-width: none;
         }
+        .row-rival-slot::-webkit-scrollbar { display: none; }
 
-        .board.duel-layout .row-rival-slot {
-            display: flex;
-        }
+        .board.duel-layout .row-rival-slot { display: flex; }
 
         .row-rival-badge {
-            background: rgba(39, 39, 42, 0.92);
+            background: rgba(39, 39, 42, 0.94);
             border: 1px solid rgba(167, 139, 250, 0.45);
-            border-radius: 9px;
-            padding: 3px 6px;
+            border-radius: 7px;
+            padding: 2px 5px;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            line-height: 1.25;
-            overflow: hidden;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            line-height: 1.2;
+            flex-shrink: 0;
         }
 
-        .row-rival-badge.won {
-            border-color: #4ADE80;
-            background: rgba(22, 163, 74, 0.25);
-        }
+        .row-rival-badge.won { border-color: #4ADE80; background: rgba(22, 163, 74, 0.25); }
 
         .row-rival-name {
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 900;
             color: #F4F4F5;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 3px;
-        }
-
-        .more-pill {
-            background: #8B5CF6;
-            color: #fff;
-            border-radius: 6px;
-            padding: 0 4px;
-            font-size: 9px;
-            flex-shrink: 0;
+            max-width: 54px;
         }
 
         .tile {
@@ -315,7 +306,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(18px, 4.8vw, 25px);
+            font-size: clamp(17px, 4.6vw, 24px);
             font-weight: 900;
             color: #FFFFFF;
             position: relative;
@@ -323,7 +314,7 @@
         }
 
         .tile.filled { background: #3A3A3C; border-color: #71717A; animation: popTile 0.12s ease; }
-        .tile.hint-ghost::after { content: attr(data-hint); position: absolute; color: rgba(236, 72, 153, 0.6); font-size: clamp(17px, 4.5vw, 22px); pointer-events: none; }
+        .tile.hint-ghost::after { content: attr(data-hint); position: absolute; color: rgba(236, 72, 153, 0.6); font-size: clamp(16px, 4.4vw, 21px); pointer-events: none; }
         .tile.filled.hint-ghost::after { content: ''; }
         .tile.correct { background: #53A548; border-color: #53A548; color: #FFFFFF; }
         .tile.present { background: #E5A024; border-color: #E5A024; color: #FFFFFF; }
@@ -375,13 +366,14 @@
             border-radius: 999px;
             background: #9E9B95;
             color: #3F3F46;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 900;
             cursor: pointer;
             transition: transform 0.08s, background 0.2s, color 0.2s;
         }
 
         .submit-btn.ready { background: linear-gradient(135deg, #53A548, #3D8B34); color: #FFFFFF; box-shadow: 0 6px 18px rgba(83, 165, 72, 0.4); }
+        .submit-btn.watch-mode { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #FFFFFF; }
         .submit-btn:active { transform: scale(0.96); }
 
         .hint-btn {
@@ -420,18 +412,39 @@
             justify-content: center;
         }
 
-        /* مودال‌ها */
-        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(6px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; }
-        .modal-card { width: 100%; max-width: 375px; background: #1C1C1E; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 24px; padding: 20px; text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 90dvh; overflow-y: auto; }
+        /* مودال‌ها و تنظیمات دوئل */
+        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(6px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 14px; }
+        .modal-card { width: 100%; max-width: 385px; background: #1C1C1E; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 24px; padding: 18px; text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 92dvh; overflow-y: auto; }
         .pill { display: inline-block; background: linear-gradient(135deg, #53A548, #10B981); padding: 4px 14px; border-radius: 14px; font-size: 12px; font-weight: 900; margin-bottom: 6px; }
-        .genius-badge { display: inline-block; background: linear-gradient(135deg, #F59E0B, #EA580C); color: #FFFBEB; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 900; margin-top: 4px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
-        .answer-reveal { display: flex; justify-content: center; gap: 6px; margin: 12px 0; direction: rtl; }
-        .ans-box { width: 42px; height: 44px; border-radius: 10px; background: #53A548; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: #fff; }
-        .modal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
+        .genius-badge { display: inline-block; background: linear-gradient(135deg, #F59E0B, #EA580C); color: #FFFBEB; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 900; margin-top: 4px; }
+
+        .opt-group { text-align: right; margin: 8px 0; }
+        .opt-label { font-size: 11px; font-weight: 900; color: #D4D4D8; margin-bottom: 5px; display: block; }
+        .opt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .opt-grid.two { grid-template-columns: repeat(2, 1fr); }
+        .opt-btn {
+            background: #27272A;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            color: #D4D4D8;
+            border-radius: 10px;
+            padding: 7px 4px;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .opt-btn.selected {
+            background: rgba(139, 92, 246, 0.28);
+            border-color: #A78BFA;
+            color: #FFFFFF;
+        }
+
+        .answer-reveal { display: flex; justify-content: center; gap: 6px; margin: 10px 0; direction: rtl; }
+        .ans-box { width: 40px; height: 42px; border-radius: 10px; background: #53A548; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; color: #fff; }
+        .modal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
         .m-stat { background: #27272A; border-radius: 12px; padding: 8px 4px; }
-        .m-stat-val { font-size: 18px; font-weight: 900; color: #FDE047; }
+        .m-stat-val { font-size: 17px; font-weight: 900; color: #FDE047; }
         .m-stat-lbl { font-size: 10px; color: #A1A1AA; margin-top: 2px; }
-        .btn-main { width: 100%; padding: 12px; border: none; border-radius: 14px; font-size: 14px; font-weight: 900; cursor: pointer; color: #fff; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-main { width: 100%; padding: 11px; border: none; border-radius: 14px; font-size: 13.5px; font-weight: 900; cursor: pointer; color: #fff; margin-bottom: 7px; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .btn-main:active { transform: scale(0.97); }
         .btn-green { background: linear-gradient(135deg, #53A548, #3D8B34); }
         .btn-purple { background: linear-gradient(135deg, #8B5CF6, #EC4899); }
@@ -439,8 +452,8 @@
         .btn-gray { background: #3A3A3C; }
         .join-row { display: flex; gap: 6px; margin-top: 8px; }
         .code-input { flex: 1; background: #121213; border: 1.5px solid #8B5CF6; border-radius: 12px; padding: 9px; color: #fff; font-size: 14px; font-weight: 900; text-align: center; letter-spacing: 3px; outline: none; direction: ltr; user-select: text; -webkit-user-select: text; }
-        .lb-list { background: #141416; border-radius: 14px; padding: 8px 10px; max-height: 220px; overflow-y: auto; margin: 10px 0 12px; text-align: right; }
-        .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; }
+        .lb-list { background: #141416; border-radius: 14px; padding: 8px 10px; max-height: 200px; overflow-y: auto; margin: 8px 0 10px; text-align: right; }
+        .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; }
         .lb-row:last-child { border-bottom: none; }
         .lb-row.me { background: rgba(83, 165, 72, 0.22); border-radius: 8px; }
         .rules-box { text-align: right; font-size: 12px; color: #D4D4D8; line-height: 1.85; background: #141416; border-radius: 14px; padding: 12px; margin: 10px 0 14px; }
@@ -476,7 +489,10 @@
 
     <div id="sub-banner" class="sub-banner hidden">
         <span id="sub-banner-text"></span>
-        <button id="sub-banner-btn" class="mini-pill-btn hidden" onclick="shareDuelInvite()">📤 ارسال به گروه</button>
+        <div class="sub-banner-actions">
+            <button id="sub-standings-btn" class="mini-pill-btn secondary hidden" onclick="openCurrentDuelStandings()">🏆 جدول</button>
+            <button id="sub-banner-btn" class="mini-pill-btn hidden" onclick="shareDuelInvite()">📤 گروه</button>
+        </div>
     </div>
 
     <!-- نوار رادار زنده رقیب‌ها (فقط در حالت دوئل) -->
@@ -489,7 +505,7 @@
     <div class="keyboard" id="keyboard"></div>
 
     <div class="bottom-actions">
-        <button class="submit-btn" id="submit-btn" onclick="submitGuess()">ثبت کلمه</button>
+        <button class="submit-btn" id="submit-btn" onclick="onSubmitBtnClick()">ثبت کلمه</button>
         <button class="hint-btn" id="hint-btn" onclick="useHint()" title="راهنمای حرف">
             💡
             <span class="hint-badge" id="hint-badge">1</span>
@@ -499,37 +515,62 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- مودال راه‌اندازی دوئل گروهی -->
+<!-- مودال ساخت/ورود به دوئل گروهی و تورنمنت -->
 <div id="duel-setup-modal" class="overlay hidden" onclick="if(event.target===this) closeModal('duel-setup-modal')">
     <div class="modal-card">
-        <div class="pill" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">👥 دوئل زنده ۵ حرفی در گروه</div>
-        <h2 style="margin: 4px 0; font-size: 18px;">رقابت لحظه‌ای سر یک کلمه</h2>
-        <p style="font-size: 12px; color: #A1A1AA; margin: 4px 0 12px; line-height: 1.7;">
-            اتاق بساز و لینک را در گروه بفرست؛ موقع بازی به صورت <strong>زنده</strong> کنار هر ردیف می‌بینی بقیه رقیب‌ها روی چه ردیفی هستند و چند چراغ 🟢 سبز و 🟡 زرد گرفته‌اند!
-        </p>
+        <div class="pill" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">👥 دوئل و تورنمنت گروهی</div>
+        <h2 style="margin: 2px 0 8px; font-size: 17px;">تنظیمات مسابقه در گروه</h2>
 
-        <button id="create-duel-btn" class="btn-main btn-purple" onclick="createDuelRoom()">🚀 ساخت دوئل و ارسال به گروه</button>
+        <div class="opt-group">
+            <span class="opt-label">🏁 شرط پایان هر راند:</span>
+            <div class="opt-grid two">
+                <button type="button" class="opt-btn selected" id="opt-mode-first" onclick="selectDuelRule('first_win')">⚡ اولین برنده</button>
+                <button type="button" class="opt-btn" id="opt-mode-timed" onclick="selectDuelRule('timed')">⏱ زمان‌دار</button>
+            </div>
+        </div>
+
+        <div class="opt-group hidden" id="opt-timer-wrap">
+            <span class="opt-label">⏳ زمان هر راند (حداکثر ۱۵ دقیقه):</span>
+            <div class="opt-grid">
+                <button type="button" class="opt-btn" data-sec="120" onclick="selectDuelTime(120)">۲ دقیقه</button>
+                <button type="button" class="opt-btn selected" data-sec="300" onclick="selectDuelTime(300)">۵ دقیقه</button>
+                <button type="button" class="opt-btn" data-sec="600" onclick="selectDuelTime(600)">۱۰ دقیقه</button>
+                <button type="button" class="opt-btn" data-sec="900" onclick="selectDuelTime(900)">۱۵ دقیقه</button>
+            </div>
+        </div>
+
+        <div class="opt-group">
+            <span class="opt-label">🔄 تعداد راندهای متوالی:</span>
+            <div class="opt-grid">
+                <button type="button" class="opt-btn selected" data-rounds="1" onclick="selectDuelRounds(1)">۱ راند</button>
+                <button type="button" class="opt-btn" data-rounds="3" onclick="selectDuelRounds(3)">۳ راند</button>
+                <button type="button" class="opt-btn" data-rounds="5" onclick="selectDuelRounds(5)">۵ راند</button>
+                <button type="button" class="opt-btn" data-rounds="10" onclick="selectDuelRounds(10)">۱۰ راند</button>
+            </div>
+        </div>
+
+        <button id="create-duel-btn" class="btn-main btn-purple" style="margin-top:8px;" onclick="createDuelRoom()">🚀 ساخت مسابقه و ارسال به گروه</button>
 
         <div class="join-row">
-            <input type="text" id="duel-code-input" class="code-input" maxlength="6" inputmode="numeric" placeholder="کد ۴ رقمی دوئل...">
+            <input type="text" id="duel-code-input" class="code-input" maxlength="6" inputmode="numeric" placeholder="کد ۴ رقمی مسابقه...">
             <button class="btn-main btn-blue" style="width:auto; padding:9px 16px; margin:0;" onclick="joinDuelByInput()">ورود</button>
         </div>
-        <div id="duel-err" style="font-size:11px; color:#F87171; min-height:16px; margin:5px 0 8px; font-weight:700;"></div>
+        <div id="duel-err" style="font-size:11px; color:#F87171; min-height:16px; margin:5px 0 6px; font-weight:700;"></div>
 
         <button class="btn-main btn-gray" style="margin-bottom:0;" onclick="closeModal('duel-setup-modal')">بستن</button>
     </div>
 </div>
 
-<!-- مودال پایان دست -->
+<!-- مودال پایان دست / جدول تورنمنت -->
 <div id="result-modal" class="overlay hidden">
     <div class="modal-card">
         <div class="pill" id="res-pill">🎉 آفرین!</div>
         <div id="genius-wrap" class="hidden"><span class="genius-badge">🧠 نشان نابغه (حل سریع بدون راهنما • امتیاز ×۲)</span></div>
-        <h2 id="res-title" style="margin: 6px 0 2px; font-size: 18px;">کلمه رو پیدا کردی!</h2>
+        <h2 id="res-title" style="margin: 6px 0 2px; font-size: 17px;">کلمه رو پیدا کردی!</h2>
         <div class="answer-reveal" id="res-answer"></div>
         <p id="res-desc" style="font-size: 12px; color: #A1A1AA; margin: 4px 0;"></p>
 
-        <div class="modal-stats">
+        <div class="modal-stats" id="modal-stats-box">
             <div class="m-stat">
                 <div class="m-stat-val" id="m-cur-streak">0</div>
                 <div class="m-stat-lbl">برد پیاپی</div>
@@ -544,10 +585,11 @@
             </div>
         </div>
 
-        <div id="duel-results-box" class="lb-list hidden" style="max-height:140px;"></div>
+        <div id="duel-results-box" class="lb-list hidden" style="max-height:165px;"></div>
 
         <button id="next-round-btn" class="btn-main btn-green" onclick="handleNextAction()">▶ مرحله بعدی</button>
-        <button class="btn-main btn-blue" onclick="shareWordleResult()">📤 اشتراک‌گذاری نتیجه</button>
+        <button id="watch-rivals-btn" class="btn-main btn-purple hidden" onclick="closeModal('result-modal')">👀 تماشای زنده بقیه رقیب‌ها</button>
+        <button id="share-res-btn" class="btn-main btn-blue" onclick="shareWordleResult()">📤 اشتراک‌گذاری نتیجه در گروه</button>
         <button class="btn-main btn-gray" style="margin-bottom:0;" onclick="openLeaderboard()">🏆 جدول برترین‌ها</button>
     </div>
 </div>
@@ -569,7 +611,7 @@
         <div class="rules-box">
             🔹 در <strong>۶ تلاش</strong> باید کلمه <strong>۵ حرفی مفرد و مستقل فارسی</strong> را حدس بزنی.<br>
             🔹 🟩 <strong>سبز:</strong> حرف و جای درست | 🟨 <strong>زرد:</strong> حرف درست در جای اشتباه | ⬛ <strong>خاکستری:</strong> ناموجود.<br>
-            🔹 👥 <strong>دوئل زنده گروهی:</strong> کنار هر ردیف و بالای صفحه به صورت زنده می‌بینی رقیب‌ها روی کدام ردیف هستند و چند چراغ 🟢 سبز، 🟡 زرد و 🔴 غلط گرفته‌اند!<br>
+            🔹 👥 <strong>دوئل و تورنمنت گروهی:</strong> می‌توانی مسابقه سرعتی (اولین برنده) یا زمان‌دار (تا ۱۵ دقیقه) با ۱ تا ۱۰ راند متوالی بسازی. رکوردت ذخیره می‌شود و پس از حل کلمه می‌توانی زنده بقیه رقیب‌ها را کنار هر ردیف تماشا کنی!<br>
             🔹 🧠 <strong>نشان نابغه:</strong> حل بدون راهنما در تلاش ۱ تا ۳ = <strong>امتیاز ×۲</strong>.
         </div>
         <button class="btn-main btn-green" style="margin-bottom:0;" onclick="closeModal('help-modal')">متوجه شدم ✓</button>
@@ -658,8 +700,8 @@
         }
     }
 
-    // ==================== بانک کلمات هدف (تضمین دقیق ۵ حرفی) ====================
-    var FALLBACK_FIVE = ["ستاره","باران","پرنده","لبخند","پنجره","الماس","فانوس","پاییز","جنگل","مهتاب","طوفان","جزیره","کبوتر","گنجشک","یاقوت"];
+    // ==================== بانک کلمات هدف ====================
+    var FALLBACK_FIVE = ["ستاره","باران","پرنده","لبخند","پنجره","الماس","فانوس","پاییز","مهتاب","طوفان","جزیره","کبوتر","گنجشک","یاقوت"];
     var RAW_POOL = (typeof WORDLE_TARGET_WORDS !== 'undefined' && Array.isArray(WORDLE_TARGET_WORDS) && WORDLE_TARGET_WORDS.length > 0)
         ? WORDLE_TARGET_WORDS
         : FALLBACK_FIVE;
@@ -796,7 +838,7 @@
         }
     }
 
-    // ==================== وضعیت بازی + Shuffle Deck ضدتکرار ====================
+    // ==================== وضعیت بازی و تنظیمات دوئل ====================
     function storeKey(s) { return 'wf3_' + user.id + '_' + s; }
 
     var curStreak = Number(safeGet(storeKey('cur'), '0')) || 0;
@@ -804,14 +846,22 @@
     var totalWins = Number(safeGet(storeKey('wins'), '0')) || 0;
 
     var playMode = 'endless';
+    var duelSetupRule = 'first_win'; // 'first_win' | 'timed'
+    var duelSetupTimeSec = 300;
+    var duelSetupRounds = 1;
+
     var duelRoomCode = '';
-    var duelStartTime = 0;
-    var duelLiveTimer = null;
-    var duelResultsTimer = null;
+    var duelRoomData = null;
+    var duelActiveRound = 1;
+    var duelRoundStartTime = 0;
+    var duelPollTimer = null;
+    var duelCountdownTimer = null;
+    var duelModalShownForRound = 0;
 
     var targetWord = '';
     var currentRow = 0;
     var currentGuess = [];
+    var submittedGuesses = []; // آرایه کلمات ثبت‌شده این دست (برای ذخیره و بازیابی ضدتقلب)
     var guessResults = [];
     var lockedGreen = [false, false, false, false, false];
     var hintedIndices = {};
@@ -835,7 +885,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2200);
+        toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2400);
     }
 
     function getTodayIranKey() {
@@ -849,7 +899,6 @@
         return TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
     }
 
-    // دسته کارت بُرخورده: تا همه کلمات بانک تمام نشوند هیچ کلمه‌ای تکرار نمی‌شود
     function pickEndlessWord() {
         var deck = [];
         try { deck = JSON.parse(safeGet(storeKey('deck'), '[]')); } catch (e) {}
@@ -863,6 +912,15 @@
         var nextWord = ensureFiveTarget(deck.pop());
         safeSet(storeKey('deck'), JSON.stringify(deck));
         return nextWord;
+    }
+
+    function pickUniqueWords(count) {
+        var pool = TARGET_POOL.slice();
+        for (var i = pool.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+        return pool.slice(0, Math.min(count, pool.length));
     }
 
     function pickDailyWord(dayKey) {
@@ -880,6 +938,7 @@
         targetWord = ensureFiveTarget(wordStr);
         currentRow = 0;
         currentGuess = [];
+        submittedGuesses = [];
         guessResults = [];
         lockedGreen = [false, false, false, false, false];
         hintedIndices = {};
@@ -906,8 +965,8 @@
     }
 
     function switchMode(mode) {
-        clearInterval(duelLiveTimer);
-        clearInterval(duelResultsTimer);
+        clearInterval(duelPollTimer);
+        clearInterval(duelCountdownTimer);
         closeModal('result-modal');
         playMode = mode;
 
@@ -917,6 +976,7 @@
 
         boardEl.classList.toggle('duel-layout', mode === 'duel');
         document.getElementById('duel-radar').classList.toggle('hidden', mode !== 'duel');
+        document.getElementById('sub-standings-btn').classList.toggle('hidden', mode !== 'duel');
         clearDuelRivalsUI();
 
         var subBar = document.getElementById('sub-banner');
@@ -930,7 +990,7 @@
             var dWord = pickDailyWord(dayKey);
             subBar.classList.remove('hidden');
             subBtn.classList.add('hidden');
-            document.getElementById('sub-banner-text').textContent = '📅 کلمه روزانه مشترک کل کانال @chalbazi (' + dayKey + ')';
+            document.getElementById('sub-banner-text').textContent = '📅 کلمه امروز کانال @chalbazi (' + dayKey + ')';
             resetBoardVisuals(dWord, 'daily_kb_' + dayKey);
 
             var savedDaily = null;
@@ -944,7 +1004,26 @@
         }
     }
 
-    // ==================== دوئل زنده گروهی (نمایش رقیب‌ها کنار هر ردیف) ====================
+    // ==================== تنظیمات و اجرای دوئل و تورنمنت گروهی ====================
+    function selectDuelRule(rule) {
+        duelSetupRule = rule;
+        document.getElementById('opt-mode-first').classList.toggle('selected', rule === 'first_win');
+        document.getElementById('opt-mode-timed').classList.toggle('selected', rule === 'timed');
+        document.getElementById('opt-timer-wrap').classList.toggle('hidden', rule !== 'timed');
+    }
+
+    function selectDuelTime(sec) {
+        duelSetupTimeSec = sec;
+        var btns = document.querySelectorAll('#opt-timer-wrap .opt-btn');
+        btns.forEach(function(b) { b.classList.toggle('selected', Number(b.getAttribute('data-sec')) === sec); });
+    }
+
+    function selectDuelRounds(cnt) {
+        duelSetupRounds = cnt;
+        var btns = document.querySelectorAll('[data-rounds]');
+        btns.forEach(function(b) { b.classList.toggle('selected', Number(b.getAttribute('data-rounds')) === cnt); });
+    }
+
     function openDuelSetup() {
         document.getElementById('duel-err').textContent = '';
         document.getElementById('duel-setup-modal').classList.remove('hidden');
@@ -953,54 +1032,72 @@
     async function createDuelRoom() {
         var btn = document.getElementById('create-duel-btn');
         btn.disabled = true;
-        btn.textContent = '⏳ در حال ساخت دوئل...';
+        btn.textContent = '⏳ در حال ساخت مسابقه...';
         try {
             var code = String(Math.floor(1000 + Math.random() * 9000));
-            var word = ensureFiveTarget(TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)]);
+            var words = pickUniqueWords(duelSetupRounds);
             var payload = {
                 code: code,
-                word: word,
+                hostId: user.id,
                 hostName: user.name,
+                rule: duelSetupRule,
+                durationSec: duelSetupRule === 'timed' ? duelSetupTimeSec : 0,
+                totalRounds: words.length,
+                words: words,
+                currentRound: 1,
+                roundStartedAt: Date.now(),
                 createdAt: Date.now(),
-                live: {},
-                results: {}
+                roundWinners: {},
+                players: {}
             };
             await fetch(CLEAN_DB + '/wordleDuels/' + code + '.json', {
                 method: 'PUT',
                 body: JSON.stringify(payload)
             });
             closeModal('duel-setup-modal');
-            startDuelSession(code, word);
+            enterDuelRoom(code, payload);
             shareDuelInvite();
         } catch (e) {
-            document.getElementById('duel-err').textContent = '❌ خطا در ساخت اتاق دوئل';
+            document.getElementById('duel-err').textContent = '❌ خطا در ساخت اتاق مسابقه';
         }
         btn.disabled = false;
-        btn.textContent = '🚀 ساخت دوئل و ارسال به گروه';
+        btn.textContent = '🚀 ساخت مسابقه و ارسال به گروه';
     }
 
     async function joinDuelByInput() {
         var code = document.getElementById('duel-code-input').value.trim().replace(/[^0-9]/g, '');
         var errEl = document.getElementById('duel-err');
-        if (code.length < 3) { errEl.textContent = '⚠️ کد ۴ رقمی دوئل را وارد کنید.'; return; }
+        if (code.length < 3) { errEl.textContent = '⚠️ کد ۴ رقمی مسابقه را وارد کنید.'; return; }
         errEl.textContent = '⏳ در حال بررسی...';
         try {
             var res = await fetch(CLEAN_DB + '/wordleDuels/' + code + '.json');
             var data = res.ok ? await res.json() : null;
-            if (!data || !data.word) { errEl.textContent = '❌ دوئلی با کد #' + code + ' پیدا نشد!'; return; }
+            if (!data || (!data.words && !data.word)) { errEl.textContent = '❌ مسابقه‌ای با کد #' + code + ' پیدا نشد!'; return; }
             closeModal('duel-setup-modal');
-            startDuelSession(code, data.word);
+            enterDuelRoom(code, data);
         } catch (e) {
             errEl.textContent = '❌ خطا در اتصال';
         }
     }
 
-    function startDuelSession(code, word) {
-        clearInterval(duelLiveTimer);
-        clearInterval(duelResultsTimer);
+    function normalizeRoomData(data) {
+        if (!data.words && data.word) data.words = [data.word];
+        if (!data.totalRounds) data.totalRounds = data.words.length;
+        if (!data.currentRound) data.currentRound = 1;
+        if (!data.rule) data.rule = 'first_win';
+        if (!data.roundStartedAt) data.roundStartedAt = data.createdAt || Date.now();
+        if (!data.players) data.players = {};
+        if (!data.roundWinners) data.roundWinners = {};
+        return data;
+    }
+
+    function enterDuelRoom(code, rawData) {
+        clearInterval(duelPollTimer);
+        clearInterval(duelCountdownTimer);
         playMode = 'duel';
         duelRoomCode = String(code);
-        duelStartTime = Date.now();
+        duelRoomData = normalizeRoomData(rawData);
+        duelModalShownForRound = 0;
 
         document.getElementById('mtab-endless').className = 'm-tab';
         document.getElementById('mtab-daily').className = 'm-tab';
@@ -1008,63 +1105,213 @@
 
         boardEl.classList.add('duel-layout');
         document.getElementById('duel-radar').classList.remove('hidden');
-        clearDuelRivalsUI();
+        document.getElementById('sub-banner').classList.remove('hidden');
+        document.getElementById('sub-banner-btn').classList.remove('hidden');
+        document.getElementById('sub-standings-btn').classList.remove('hidden');
 
-        var subBar = document.getElementById('sub-banner');
-        var subBtn = document.getElementById('sub-banner-btn');
-        subBar.classList.remove('hidden');
-        subBtn.classList.remove('hidden');
-        document.getElementById('sub-banner-text').textContent = '👥 دوئل زنده #' + duelRoomCode + ' — رقیب‌ها کنار ردیف‌ها!';
+        loadDuelRound(duelRoomData.currentRound);
 
-        resetBoardVisuals(word, 'duel_kb_' + duelRoomCode);
-
-        // ثبت حضور فوری در اتاق دوئل و شروع همگام‌سازی زنده هر ۲ ثانیه
-        pushDuelLiveProgress(0, 0, 0, 0, false, false);
-        pollDuelLiveProgress();
-        duelLiveTimer = setInterval(pollDuelLiveProgress, 2000);
+        // همگام‌سازی زنده هر ۲ ثانیه
+        duelPollTimer = setInterval(pollDuelRoom, 2000);
+        duelCountdownTimer = setInterval(updateDuelBannerText, 1000);
     }
 
-    function pushDuelLiveProgress(rowNum, greens, yellows, reds, won, finished) {
-        if (playMode !== 'duel' || !duelRoomCode) return;
-        fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/live/' + user.id + '.json', {
-            method: 'PUT',
-            body: JSON.stringify({
-                name: user.name,
-                row: rowNum,
-                g: greens,
-                y: yellows,
-                r: reds,
-                won: !!won,
-                finished: !!finished,
-                ts: Date.now()
-            })
-        }).catch(function() {});
+    function loadDuelRound(roundNum) {
+        closeModal('result-modal');
+        duelActiveRound = roundNum;
+        duelRoundStartTime = duelRoomData.roundStartedAt || Date.now();
+        var word = duelRoomData.words[roundNum - 1] || duelRoomData.words[0];
+
+        resetBoardVisuals(word, 'duel_kb_' + duelRoomCode + '_r' + roundNum);
+        updateDuelBannerText();
+
+        // بازیابی پیشرفت قبلی بازیکن (ضدتقلب: اگر قبلاً حدس زده یا تمام کرده، دقیقاً همان برگردد)
+        var myPlayer = duelRoomData.players && duelRoomData.players[user.id];
+        var myRound = myPlayer && myPlayer.rounds && myPlayer.rounds[String(roundNum)];
+        if (myRound && Array.isArray(myRound.guesses) && myRound.guesses.length > 0) {
+            restoreSavedBoard(myRound.guesses, !!myRound.done, !!myRound.won);
+        } else {
+            // ثبت حضور در این راند
+            saveMyDuelRoundState(false, false, 0);
+        }
+
+        checkDuelRoundEndConditions();
+        renderLiveDuelRivals();
     }
 
-    async function pollDuelLiveProgress() {
+    function restoreSavedBoard(guessesArr, isDone, didWin) {
+        for (var r = 0; r < guessesArr.length && r < ROWS; r++) {
+            var gw = normalizeFn(guessesArr[r]);
+            if (gw.length !== COLS) continue;
+            var gArr = gw.split('');
+            var evalRes = evaluateGuess(gArr, targetWord);
+            submittedGuesses.push(gw);
+            guessResults.push(evalRes);
+            for (var c = 0; c < COLS; c++) {
+                var tile = tileEls[r][c];
+                tile.textContent = gArr[c];
+                tile.classList.add('filled', evalRes[c]);
+                var rank = evalRes[c] === 'correct' ? 3 : (evalRes[c] === 'present' ? 2 : 1);
+                setKeyColor(gArr[c], rank);
+                if (evalRes[c] === 'correct') lockedGreen[c] = true;
+            }
+            currentRow++;
+        }
+        if (isDone || currentRow >= ROWS || didWin) {
+            gameOver = true;
+            updateSubmitBtn();
+            showToast(didWin ? '✅ شما این راند را حل کردید (حالت تماشای زنده)' : '👀 راند شما تمام شده (تماشای زنده رقیب‌ها)');
+        }
+    }
+
+    function updateDuelBannerText() {
+        if (playMode !== 'duel' || !duelRoomData) return;
+        var rTxt = 'راند ' + duelActiveRound + '/' + duelRoomData.totalRounds;
+        var modeTxt = '';
+        if (duelRoomData.rule === 'timed' && duelRoomData.durationSec > 0) {
+            var leftSec = Math.max(0, Math.ceil(((duelRoomData.roundStartedAt || Date.now()) + duelRoomData.durationSec * 1000 - Date.now()) / 1000));
+            var mm = String(Math.floor(leftSec / 60)).padStart(2, '0');
+            var ss = String(leftSec % 60).padStart(2, '0');
+            modeTxt = ' • ⏱ ' + mm + ':' + ss;
+            if (leftSec === 0) checkDuelRoundEndConditions();
+        } else {
+            modeTxt = ' • ⚡ اولین برنده';
+        }
+        document.getElementById('sub-banner-text').textContent = '👥 #' + duelRoomCode + ' (' + rTxt + ')' + modeTxt;
+    }
+
+    async function pollDuelRoom() {
         if (playMode !== 'duel' || !duelRoomCode) return;
         try {
-            var res = await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/live.json');
+            var res = await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '.json');
             var data = res.ok ? await res.json() : null;
-            renderLiveDuelRivals(data || {});
+            if (!data) return;
+            duelRoomData = normalizeRoomData(data);
+
+            // اگر میزبان یا بازیکن‌ها رفتند راند بعدی، این کاربر هم خودکار برود راند جدید
+            if (duelRoomData.currentRound > duelActiveRound) {
+                showToast('🚀 راند ' + duelRoomData.currentRound + ' شروع شد!');
+                loadDuelRound(duelRoomData.currentRound);
+                return;
+            }
+
+            updateDuelBannerText();
+            renderLiveDuelRivals();
+            checkDuelRoundEndConditions();
+
+            if (!document.getElementById('result-modal').classList.contains('hidden')) {
+                renderDuelStandingsTable();
+            }
         } catch (e) {}
     }
 
-    function renderLiveDuelRivals(liveObj) {
+    function checkDuelRoundEndConditions() {
+        if (playMode !== 'duel' || !duelRoomData) return;
+        var rKey = String(duelActiveRound);
+        var winnerObj = duelRoomData.roundWinners && duelRoomData.roundWinners[rKey];
+        var isTimeUp = (duelRoomData.rule === 'timed' && duelRoomData.durationSec > 0 &&
+            Date.now() >= (duelRoomData.roundStartedAt + duelRoomData.durationSec * 1000));
+
+        if (duelRoomData.rule === 'first_win' && winnerObj && winnerObj.name) {
+            if (!gameOver) {
+                gameOver = true;
+                updateSubmitBtn();
+                playSound(winnerObj.id === user.id ? 'win' : 'lose');
+            }
+            if (duelModalShownForRound !== duelActiveRound) {
+                duelModalShownForRound = duelActiveRound;
+                var myWon = (winnerObj.id === user.id);
+                showEndModal(myWon, currentRow, '🏆 ' + winnerObj.name + ' اولین نفری بود که کلمه را پیدا کرد!');
+            }
+        } else if (isTimeUp) {
+            if (!gameOver) {
+                gameOver = true;
+                updateSubmitBtn();
+            }
+            if (duelModalShownForRound !== duelActiveRound) {
+                duelModalShownForRound = duelActiveRound;
+                var myR = duelRoomData.players[user.id] && duelRoomData.players[user.id].rounds && duelRoomData.players[user.id].rounds[rKey];
+                showEndModal(!!(myR && myR.won), currentRow, '⏱ زمان این راند به پایان رسید!');
+            }
+        }
+    }
+
+    function saveMyDuelRoundState(won, done, roundScore) {
+        if (playMode !== 'duel' || !duelRoomCode) return;
+        var rKey = String(duelActiveRound);
+        var lastEval = guessResults.length > 0 ? guessResults[guessResults.length - 1] : [];
+        var g = 0, y = 0, r = 0;
+        for (var i = 0; i < lastEval.length; i++) {
+            if (lastEval[i] === 'correct') g++;
+            else if (lastEval[i] === 'present') y++;
+            else r++;
+        }
+        var elapsedSec = Math.max(1, Math.round((Date.now() - duelRoundStartTime) / 1000));
+        var roundPayload = {
+            guesses: submittedGuesses,
+            row: submittedGuesses.length,
+            g: g, y: y, r: r,
+            won: !!won,
+            done: !!done,
+            tries: submittedGuesses.length,
+            seconds: elapsedSec,
+            score: roundScore || 0,
+            ts: Date.now()
+        };
+
+        // ذخیره نام بازیکن و وضعیت این راند در Firebase
+        fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/players/' + user.id + '/name.json', {
+            method: 'PUT',
+            body: JSON.stringify(user.name)
+        }).catch(function() {});
+
+        fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/players/' + user.id + '/rounds/' + rKey + '.json', {
+            method: 'PUT',
+            body: JSON.stringify(roundPayload)
+        }).catch(function() {});
+
+        // در حالت «اولین برنده»، ثبت برنده راند اگر هنوز ثبت نشده
+        if (won && duelRoomData && duelRoomData.rule === 'first_win') {
+            var existingWinner = duelRoomData.roundWinners && duelRoomData.roundWinners[rKey];
+            if (!existingWinner) {
+                var wObj = { id: user.id, name: user.name, tries: submittedGuesses.length, seconds: elapsedSec, ts: Date.now() };
+                duelRoomData.roundWinners[rKey] = wObj;
+                fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/roundWinners/' + rKey + '.json', {
+                    method: 'PUT',
+                    body: JSON.stringify(wObj)
+                }).catch(function() {});
+            }
+        }
+    }
+
+    function renderLiveDuelRivals() {
+        if (!duelRoomData || !duelRoomData.players) return;
+        var rKey = String(duelActiveRound);
         var rivals = [];
-        Object.keys(liveObj).forEach(function(uid) {
-            if (uid === user.id || !liveObj[uid]) return;
-            rivals.push(Object.assign({ id: uid }, liveObj[uid]));
+        Object.keys(duelRoomData.players).forEach(function(uid) {
+            if (uid === user.id) return;
+            var p = duelRoomData.players[uid];
+            if (!p) return;
+            var rd = (p.rounds && p.rounds[rKey]) ? p.rounds[rKey] : { row: 0, g: 0, y: 0, r: 0, won: false, done: false };
+            rivals.push({
+                id: uid,
+                name: p.name || 'بازیکن',
+                row: rd.row || 0,
+                g: rd.g || 0,
+                y: rd.y || 0,
+                r: rd.r || 0,
+                won: !!rd.won,
+                done: !!rd.done
+            });
         });
 
-        // مرتب‌سازی: برنده‌ها بالا، بعد بیشترین چراغ سبز، بعد ردیف بالاتر
         rivals.sort(function(a, b) {
             if (a.won !== b.won) return a.won ? -1 : 1;
-            if ((b.g || 0) !== (a.g || 0)) return (b.g || 0) - (a.g || 0);
-            return (b.row || 0) - (a.row || 0);
+            if (b.g !== a.g) return b.g - a.g;
+            return b.row - a.row;
         });
 
-        // ۱. نوار رادار زنده بالای جدول
+        // ۱. نوار رادار زنده بالا
         var radarEl = document.getElementById('duel-radar');
         if (rivals.length === 0) {
             radarEl.innerHTML = '<div class="rival-chip" style="opacity:0.75;">⏳ منتظر ورود رقیب‌ها از لینک گروه...</div>';
@@ -1073,51 +1320,114 @@
             for (var i = 0; i < rivals.length; i++) {
                 var p = rivals[i];
                 var shortName = esc((p.name || 'بازیکن').split(' ')[0]);
-                var cls = 'rival-chip' + (p.won ? ' won' : (p.finished ? ' lost' : ''));
+                var cls = 'rival-chip' + (p.won ? ' won' : (p.done ? ' lost' : ''));
                 var statusTxt = p.won
                     ? ('🏆 برد در ' + p.row)
                     : (p.row > 0
-                        ? ('ردیف ' + p.row + ' <span class="lights-mini"><span class="l-g">🟢' + (p.g || 0) + '</span><span class="l-y">🟡' + (p.y || 0) + '</span><span class="l-r">🔴' + (p.r || 0) + '</span></span>')
+                        ? ('ردیف ' + p.row + ' <span class="lights-mini"><span class="l-g">🟢' + p.g + '</span><span class="l-y">🟡' + p.y + '</span><span class="l-r">🔴' + p.r + '</span></span>')
                         : 'در حال فکر...');
                 rHtml += '<div class="' + cls + '"><span>' + shortName + ':</span>' + statusTxt + '</div>';
             }
             radarEl.innerHTML = rHtml;
         }
 
-        // ۲. نمایش دقیق اسم و چراغ‌های هر رقیب کنار همان ردیفی که در آن قرار دارد (ردیف ۱ تا ۶)
+        // ۲. نمایش هم‌زمان همه رقیب‌هایی که روی هر ردیف هستند (بدون مخفی شدن زیر +1)
         var byRow = [[], [], [], [], [], []];
         for (var k = 0; k < rivals.length; k++) {
-            var rv = rivals[k];
-            if (rv.row >= 1 && rv.row <= 6) {
-                byRow[rv.row - 1].push(rv);
-            }
+            if (rivals[k].row >= 1 && rivals[k].row <= 6) byRow[rivals[k].row - 1].push(rivals[k]);
         }
 
         for (var rowIdx = 0; rowIdx < ROWS; rowIdx++) {
             var slot = rowRivalSlots[rowIdx];
             var list = byRow[rowIdx];
-            if (list.length === 0) {
-                slot.innerHTML = '';
-                continue;
+            if (list.length === 0) { slot.innerHTML = ''; continue; }
+            var html = '';
+            for (var m = 0; m < list.length; m++) {
+                var rv = list[m];
+                var sName = esc((rv.name || 'بازیکن').split(' ')[0]);
+                var lHtml = rv.won
+                    ? '<span class="l-g" style="font-size:9.5px; font-weight:900;">🏆 برد!</span>'
+                    : ('<span class="lights-mini"><span class="l-g">🟢' + rv.g + '</span><span class="l-y">🟡' + rv.y + '</span><span class="l-r">🔴' + rv.r + '</span></span>');
+                html += '<div class="row-rival-badge' + (rv.won ? ' won' : '') + '"><span class="row-rival-name">' + sName + '</span>' + lHtml + '</div>';
             }
-            var top = list[0];
-            var sName = esc((top.name || 'بازیکن').split(' ')[0]);
-            var extraBadge = list.length > 1 ? ('<span class="more-pill">+' + (list.length - 1) + '</span>') : '';
-            var lightsHtml = top.won
-                ? '<span class="l-g" style="font-size:10px; font-weight:900;">🏆 برنده شد!</span>'
-                : ('<div class="lights-mini"><span class="l-g">🟢' + (top.g || 0) + '</span><span class="l-y">🟡' + (top.y || 0) + '</span><span class="l-r">🔴' + (top.r || 0) + '</span></div>');
-
-            slot.innerHTML = '<div class="row-rival-badge' + (top.won ? ' won' : '') + '">'
-                + '<div class="row-rival-name"><span>' + sName + '</span>' + extraBadge + '</div>'
-                + lightsHtml
-                + '</div>';
+            slot.innerHTML = html;
         }
     }
 
+    function computeTournamentStandings() {
+        var arr = [];
+        if (!duelRoomData || !duelRoomData.players) return arr;
+        Object.keys(duelRoomData.players).forEach(function(uid) {
+            var p = duelRoomData.players[uid];
+            if (!p) return;
+            var totalPts = 0;
+            var winsCount = 0;
+            var totalSec = 0;
+            var rds = p.rounds || {};
+            Object.keys(rds).forEach(function(rk) {
+                var rd = rds[rk];
+                if (rd) {
+                    totalPts += (rd.score || 0);
+                    if (rd.won) winsCount++;
+                    totalSec += (rd.seconds || 0);
+                }
+            });
+            var curRd = rds[String(duelActiveRound)];
+            arr.push({
+                id: uid,
+                name: p.name || 'بازیکن',
+                totalPts: totalPts,
+                winsCount: winsCount,
+                totalSec: totalSec,
+                curStatus: curRd ? (curRd.won ? ('✅ ' + curRd.tries + '/6') : (curRd.done ? '❌' : ('ردیف ' + (curRd.row || 0)))) : '⏳'
+            });
+        });
+        arr.sort(function(a, b) {
+            if (b.totalPts !== a.totalPts) return b.totalPts - a.totalPts;
+            if (b.winsCount !== a.winsCount) return b.winsCount - a.winsCount;
+            return a.totalSec - b.totalSec;
+        });
+        return arr;
+    }
+
+    function renderDuelStandingsTable() {
+        var box = document.getElementById('duel-results-box');
+        var arr = computeTournamentStandings();
+        if (arr.length === 0) return;
+        var html = '';
+        for (var i = 0; i < arr.length; i++) {
+            var p = arr[i];
+            var m = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
+            var extra = duelRoomData.totalRounds > 1 ? (' (' + p.winsCount + ' برد)') : '';
+            html += '<div class="lb-row' + (p.id === user.id ? ' me' : '') + '"><span><strong>' + m + ' ' + esc(p.name) + '</strong> <small style="color:#A1A1AA;">' + p.curStatus + extra + '</small></span><strong style="color:#53B848;">' + p.totalPts + ' امتیاز</strong></div>';
+        }
+        box.innerHTML = html;
+        box.classList.remove('hidden');
+    }
+
+    function openCurrentDuelStandings() {
+        if (playMode !== 'duel' || !duelRoomData) return;
+        var rKey = String(duelActiveRound);
+        var myR = duelRoomData.players[user.id] && duelRoomData.players[user.id].rounds && duelRoomData.players[user.id].rounds[rKey];
+        showEndModal(!!(myR && myR.won), currentRow, '📊 وضعیت زنده مسابقه (راند ' + duelActiveRound + ' از ' + duelRoomData.totalRounds + ')');
+    }
+
+    async function advanceToNextDuelRound() {
+        if (!duelRoomData || duelActiveRound >= duelRoomData.totalRounds) return;
+        var nextR = duelActiveRound + 1;
+        await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/currentRound.json', { method: 'PUT', body: JSON.stringify(nextR) });
+        await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/roundStartedAt.json', { method: 'PUT', body: JSON.stringify(Date.now()) });
+        duelRoomData.currentRound = nextR;
+        duelRoomData.roundStartedAt = Date.now();
+        loadDuelRound(nextR);
+    }
+
     function shareDuelInvite() {
-        if (!duelRoomCode) return;
+        if (!duelRoomCode || !duelRoomData) return;
         var link = BOT_MINIAPP_URL + '?startapp=wordle_' + duelRoomCode;
-        var text = '🟩 ' + user.name + ' دوئل زنده «کلمه‌چین ۵ حرفی» رو شروع کرد!\nبیاین سر همین کلمه رقابت کنیم و لحظه‌ای چراغ‌های هم رو ببینیم 👇\n(کد دوئل: ' + duelRoomCode + ')';
+        var modeDesc = duelRoomData.rule === 'timed' ? ('⏱ زمان‌دار ' + Math.round(duelRoomData.durationSec / 60) + ' دقیقه‌ای') : '⚡ سرعتی (اولین برنده)';
+        var rDesc = duelRoomData.totalRounds > 1 ? (duelRoomData.totalRounds + ' راند متوالی') : 'تک‌راند';
+        var text = '🟩 ' + user.name + ' مسابقه گروهی «کلمه‌چین ۵ حرفی» رو راه انداخت!\n' + modeDesc + ' | ' + rDesc + '\nبیاین زنده رقابت کنیم 👇 (کد: ' + duelRoomCode + ')';
         var url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text);
         if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
         else window.open(url, '_blank');
@@ -1126,12 +1436,26 @@
     // ==================== ورودی کیبورد و بررسی حدس ====================
     function updateSubmitBtn() {
         var btn = document.getElementById('submit-btn');
-        btn.classList.toggle('ready', currentGuess.length === COLS && !gameOver && !isAnimating);
+        if (playMode === 'duel' && gameOver) {
+            btn.textContent = '🏆 جدول مسابقه و راند بعدی';
+            btn.className = 'submit-btn watch-mode';
+            return;
+        }
+        btn.textContent = 'ثبت کلمه';
+        btn.className = 'submit-btn' + (currentGuess.length === COLS && !gameOver && !isAnimating ? ' ready' : '');
+    }
+
+    function onSubmitBtnClick() {
+        if (playMode === 'duel' && gameOver) {
+            openCurrentDuelStandings();
+            return;
+        }
+        submitGuess();
     }
 
     function updateHintUI() {
         document.getElementById('hint-badge').textContent = hintsLeft;
-        document.getElementById('hint-btn').classList.toggle('used', hintsLeft <= 0);
+        document.getElementById('hint-btn').classList.toggle('used', hintsLeft <= 0 || gameOver);
     }
 
     function applyHintGhostsToCurrentRow() {
@@ -1207,18 +1531,12 @@
         var counts = {};
         for (var i = 0; i < COLS; i++) counts[targetStr[i]] = (counts[targetStr[i]] || 0) + 1;
         for (var j = 0; j < COLS; j++) {
-            if (guessArr[j] === targetStr[j]) {
-                res[j] = 'correct';
-                counts[guessArr[j]]--;
-            }
+            if (guessArr[j] === targetStr[j]) { res[j] = 'correct'; counts[guessArr[j]]--; }
         }
         for (var k = 0; k < COLS; k++) {
             if (res[k] === 'correct') continue;
             var g = guessArr[k];
-            if (counts[g] && counts[g] > 0) {
-                res[k] = 'present';
-                counts[g]--;
-            }
+            if (counts[g] && counts[g] > 0) { res[k] = 'present'; counts[g]--; }
         }
         return res;
     }
@@ -1251,23 +1569,21 @@
         updateSubmitBtn();
 
         var evalRes = evaluateGuess(currentGuess, targetWord);
+        submittedGuesses.push(guessWord);
         guessResults.push(evalRes);
         var rowIdx = currentRow;
         var guessCopy = currentGuess.slice();
 
-        var gCount = 0, yCount = 0, rCount = 0;
-        for (var e = 0; e < COLS; e++) {
-            if (evalRes[e] === 'correct') gCount++;
-            else if (evalRes[e] === 'present') yCount++;
-            else rCount++;
-        }
-
         var didWin = (guessWord === targetWord);
         var isLastRow = (rowIdx + 1 >= ROWS);
 
-        // ارسال فوری وضعیت ردیف و چراغ‌ها به اتاق دوئل گروهی
+        var rowPoints = [60, 50, 40, 30, 25, 20];
+        var basePts = didWin ? (rowPoints[rowIdx] || 20) : 0;
+        isGeniusWin = (didWin && !usedHintThisRound && rowIdx <= 2);
+        if (isGeniusWin) basePts *= 2;
+
         if (playMode === 'duel') {
-            pushDuelLiveProgress(rowIdx + 1, gCount, yCount, rCount, didWin, didWin || isLastRow);
+            saveMyDuelRoundState(didWin, didWin || isLastRow, basePts);
         }
 
         for (var c = 0; c < COLS; c++) {
@@ -1289,14 +1605,11 @@
 
             if (didWin) {
                 gameOver = true;
+                updateSubmitBtn();
+                updateHintUI();
                 for (var b = 0; b < COLS; b++) tileEls[rowIdx][b].classList.add('win-bounce');
                 playSound('win');
                 if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-
-                var rowPoints = [60, 50, 40, 30, 25, 20];
-                var basePts = rowPoints[rowIdx] || 20;
-                isGeniusWin = (!usedHintThisRound && rowIdx <= 2);
-                if (isGeniusWin) basePts *= 2;
 
                 if (playMode === 'endless') {
                     curStreak++;
@@ -1314,10 +1627,11 @@
                     if (window.ChalbaziScore) ChalbaziScore.addScore(lastEarnedPts, 'wordle-daily', 'wfd_' + dayKey);
                 } else if (playMode === 'duel') {
                     lastEarnedPts = basePts;
-                    submitDuelScore(true, rowIdx + 1);
+                    duelModalShownForRound = duelActiveRound;
+                    if (window.ChalbaziScore) ChalbaziScore.addScore(lastEarnedPts, 'wordle-duel', 'wfdl_' + duelRoomCode + '_' + duelActiveRound);
                 }
 
-                setTimeout(function() { showEndModal(true, rowIdx + 1); }, 700);
+                setTimeout(function() { showEndModal(true, rowIdx + 1); }, 650);
                 return;
             }
 
@@ -1326,6 +1640,8 @@
 
             if (currentRow >= ROWS) {
                 gameOver = true;
+                updateSubmitBtn();
+                updateHintUI();
                 playSound('lose');
                 if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
 
@@ -1338,7 +1654,7 @@
                         done: true, won: false, tries: ROWS, earned: 0, results: guessResults
                     }));
                 } else if (playMode === 'duel') {
-                    submitDuelScore(false, ROWS);
+                    duelModalShownForRound = duelActiveRound;
                 }
 
                 setTimeout(function() { showEndModal(false, ROWS); }, 500);
@@ -1347,45 +1663,6 @@
                 updateSubmitBtn();
             }
         }, COLS * 110 + 250);
-    }
-
-    async function submitDuelScore(won, tries) {
-        if (!duelRoomCode) return;
-        var elapsedSec = Math.max(1, Math.round((Date.now() - duelStartTime) / 1000));
-        try {
-            await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/results/' + user.id + '.json', {
-                method: 'PUT',
-                body: JSON.stringify({ name: user.name, won: won, tries: tries, seconds: elapsedSec, ts: Date.now() })
-            });
-            refreshDuelStandings();
-            duelResultsTimer = setInterval(refreshDuelStandings, 3000);
-        } catch (e) {}
-    }
-
-    async function refreshDuelStandings() {
-        if (!duelRoomCode) return;
-        try {
-            var res = await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/results.json');
-            var data = res.ok ? await res.json() : null;
-            var box = document.getElementById('duel-results-box');
-            if (!data) return;
-            var arr = [];
-            Object.keys(data).forEach(function(id) { if (data[id]) arr.push(Object.assign({ id: id }, data[id])); });
-            arr.sort(function(a, b) {
-                if (a.won !== b.won) return a.won ? -1 : 1;
-                if (a.tries !== b.tries) return a.tries - b.tries;
-                return a.seconds - b.seconds;
-            });
-            var html = '';
-            for (var i = 0; i < arr.length; i++) {
-                var p = arr[i];
-                var m = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
-                var st = p.won ? (p.tries + '/6 (' + p.seconds + 'ث)') : 'ناموفق';
-                html += '<div class="lb-row' + (p.id === user.id ? ' me' : '') + '"><span>' + m + ' ' + esc(p.name) + '</span><strong style="color:#53B848;">' + st + '</strong></div>';
-            }
-            box.innerHTML = html;
-            box.classList.remove('hidden');
-        } catch (e) {}
     }
 
     function saveLocalAndRemoteStats() {
@@ -1400,46 +1677,104 @@
         }).catch(function() {});
     }
 
-    function showEndModal(won, tries) {
+    function showEndModal(won, tries, customDesc) {
         var pill = document.getElementById('res-pill');
         var title = document.getElementById('res-title');
         var desc = document.getElementById('res-desc');
         var nextBtn = document.getElementById('next-round-btn');
+        var watchBtn = document.getElementById('watch-rivals-btn');
+        var shareBtn = document.getElementById('share-res-btn');
+        var statsBox = document.getElementById('modal-stats-box');
+
         document.getElementById('genius-wrap').classList.toggle('hidden', !isGeniusWin);
         document.getElementById('duel-results-box').classList.toggle('hidden', playMode !== 'duel');
+        statsBox.classList.toggle('hidden', playMode === 'duel');
+        watchBtn.classList.toggle('hidden', playMode !== 'duel');
 
-        if (won) {
-            pill.textContent = playMode === 'daily' ? '📅 چالش امروز حل شد!' : '🎉 آفرین!';
-            pill.style.background = 'linear-gradient(135deg, #53A548, #10B981)';
-            title.textContent = 'در تلاش ' + tries + ' از ۶ پیداش کردی!';
-            desc.textContent = playMode === 'duel' ? 'نتیجه‌ات در جدول دوئل گروهی ثبت شد!' : 'امتیاز این دست در لیدربورد کل @chalbazi ثبت شد.';
+        var isDuelFinal = (playMode === 'duel' && duelRoomData && duelActiveRound >= duelRoomData.totalRounds);
+
+        if (playMode === 'duel') {
+            pill.textContent = isDuelFinal ? '🏆 پایان تورنمنت گروهی!' : ('راند ' + duelActiveRound + ' از ' + duelRoomData.totalRounds);
+            pill.style.background = isDuelFinal ? 'linear-gradient(135deg, #F59E0B, #EA580C)' : 'linear-gradient(135deg, #8B5CF6, #EC4899)';
+            var standings = computeTournamentStandings();
+            if (isDuelFinal && standings.length > 0) {
+                title.textContent = '👑 قهرمان تورنمنت: ' + standings[0].name;
+            } else {
+                title.textContent = won ? ('آفرین! در تلاش ' + tries + ' حلش کردی') : 'وضعیت راند فعلی';
+            }
+            desc.textContent = customDesc || 'می‌تونی این پنجره رو ببندی و زنده بقیه رقیب‌ها رو تماشا کنی!';
+            nextBtn.textContent = isDuelFinal ? '🔄 ساخت تورنمنت جدید' : ('▶ شروع راند بعدی (' + (duelActiveRound + 1) + '/' + duelRoomData.totalRounds + ')');
+            shareBtn.textContent = isDuelFinal ? '📤 ارسال قهرمان و جدول نهایی به گروه' : '📤 اشتراک‌گذاری وضعیت در گروه';
+            renderDuelStandingsTable();
         } else {
-            pill.textContent = '😔 فرصت تمام شد';
-            pill.style.background = 'linear-gradient(135deg, #EF4444, #B91C1C)';
-            title.textContent = 'کلمه مخفی این بود:';
-            desc.textContent = 'دوباره تلاش کن و رکوردت رو بزن!';
+            if (won) {
+                pill.textContent = playMode === 'daily' ? '📅 چالش امروز حل شد!' : '🎉 آفرین!';
+                pill.style.background = 'linear-gradient(135deg, #53A548, #10B981)';
+                title.textContent = 'در تلاش ' + tries + ' از ۶ پیداش کردی!';
+                desc.textContent = 'امتیاز این دست در لیدربورد کل @chalbazi ثبت شد.';
+            } else {
+                pill.textContent = '😔 فرصت تمام شد';
+                pill.style.background = 'linear-gradient(135deg, #EF4444, #B91C1C)';
+                title.textContent = 'کلمه مخفی این بود:';
+                desc.textContent = 'دوباره تلاش کن و رکوردت رو بزن!';
+            }
+            nextBtn.textContent = playMode === 'daily' ? '🔥 رفتن به حالت رکوردی بی‌نهایت' : '▶ مرحله بعدی';
+            shareBtn.textContent = '📤 اشتراک‌گذاری نتیجه';
         }
 
-        var safeAnswer = ensureFiveTarget(targetWord);
-        var ansHtml = '';
-        for (var i = 0; i < 5; i++) ansHtml += '<div class="ans-box">' + safeAnswer[i] + '</div>';
-        document.getElementById('res-answer').innerHTML = ansHtml;
+        // اگر کاربر هنوز در دوئل بازی را تمام نکرده، جواب را لو نده
+        var ansWrap = document.getElementById('res-answer');
+        if (playMode === 'duel' && !gameOver) {
+            ansWrap.innerHTML = '';
+        } else {
+            var safeAnswer = ensureFiveTarget(targetWord);
+            var ansHtml = '';
+            for (var i = 0; i < 5; i++) ansHtml += '<div class="ans-box">' + safeAnswer[i] + '</div>';
+            ansWrap.innerHTML = ansHtml;
+        }
+
         document.getElementById('m-cur-streak').textContent = curStreak;
         document.getElementById('m-best-streak').textContent = bestStreak;
         document.getElementById('m-earned').textContent = won ? ('+' + lastEarnedPts) : '0';
-
-        nextBtn.textContent = playMode === 'daily' ? '🔥 رفتن به حالت رکوردی بی‌نهایت' : (playMode === 'duel' ? '🔄 ساخت دوئل جدید' : '▶ مرحله بعدی');
         document.getElementById('result-modal').classList.remove('hidden');
-        if (playMode === 'duel') refreshDuelStandings();
     }
 
     function handleNextAction() {
         if (playMode === 'daily') switchMode('endless');
-        else if (playMode === 'duel') { closeModal('result-modal'); openDuelSetup(); }
-        else { closeModal('result-modal'); resetBoardVisuals(pickEndlessWord(), ''); }
+        else if (playMode === 'duel') {
+            if (duelRoomData && duelActiveRound < duelRoomData.totalRounds) {
+                advanceToNextDuelRound();
+            } else {
+                closeModal('result-modal');
+                openDuelSetup();
+            }
+        } else {
+            closeModal('result-modal');
+            resetBoardVisuals(pickEndlessWord(), '');
+        }
     }
 
     function shareWordleResult() {
+        if (playMode === 'duel' && duelRoomData) {
+            var standings = computeTournamentStandings();
+            var isFinal = duelActiveRound >= duelRoomData.totalRounds;
+            var header = isFinal
+                ? ('🏆 نتیجه نهایی تورنمنت ' + duelRoomData.totalRounds + ' رانده کلمه‌چین (#' + duelRoomCode + ')\n')
+                : ('📊 جدول لحظه‌ای دوئل کلمه‌چین (راند ' + duelActiveRound + '/' + duelRoomData.totalRounds + ' • #' + duelRoomCode + ')\n');
+            var rowsTxt = [];
+            for (var i = 0; i < Math.min(10, standings.length); i++) {
+                var p = standings[i];
+                var m = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
+                rowsTxt.push(m + ' ' + p.name + ' — ' + p.totalPts + ' امتیاز (' + p.winsCount + ' برد)');
+            }
+            var shareUrl = BOT_MINIAPP_URL + '?startapp=wordle_' + duelRoomCode;
+            var text = header + '\n' + rowsTxt.join('\n') + '\n\n🎮 @chalbazi';
+            var url = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(text);
+            if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+            else window.open(url, '_blank');
+            return;
+        }
+
         var lines = [];
         for (var r = 0; r < guessResults.length; r++) {
             var line = '';
@@ -1449,14 +1784,13 @@
             }
             lines.push(line);
         }
-        var shareUrl = (playMode === 'duel' && duelRoomCode) ? (BOT_MINIAPP_URL + '?startapp=wordle_' + duelRoomCode) : CHANNEL_URL;
         var headerLine = playMode === 'daily'
             ? ('📅 کلمه امروز @chalbazi (' + getTodayIranKey() + ')')
-            : (playMode === 'duel' ? ('👥 دوئل کلمه‌چین #' + duelRoomCode) : ('🟩 کلمه‌چین ۵ حرفی @chalbazi (برد پیاپی: ' + curStreak + ')'));
-        var text = headerLine + '\n' + (isGeniusWin ? '🧠 نشان نابغه گرفتم!\n\n' : '\n') + lines.join('\n') + '\n\nمی‌تونی رکورد منو بزنی؟ 👇';
-        var url = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(text);
-        if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
-        else window.open(url, '_blank');
+            : ('🟩 کلمه‌چین ۵ حرفی @chalbazi (برد پیاپی: ' + curStreak + ')');
+        var text2 = headerLine + '\n' + (isGeniusWin ? '🧠 نشان نابغه گرفتم!\n\n' : '\n') + lines.join('\n') + '\n\nمی‌تونی رکورد منو بزنی؟ 👇';
+        var url2 = 'https://t.me/share/url?url=' + encodeURIComponent(CHANNEL_URL) + '&text=' + encodeURIComponent(text2);
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(url2);
+        else window.open(url2, '_blank');
     }
 
     function openLeaderboard() {
@@ -1518,7 +1852,7 @@
             fetch(CLEAN_DB + '/wordleDuels/' + cleanCode + '.json')
                 .then(function(r) { return r.ok ? r.json() : null; })
                 .then(function(d) {
-                    if (d && d.word) startDuelSession(cleanCode, d.word);
+                    if (d && (d.words || d.word)) enterDuelRoom(cleanCode, d);
                     else switchMode('endless');
                 }).catch(function() { switchMode('endless'); });
         } else {
