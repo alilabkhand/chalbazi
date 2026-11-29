@@ -6,7 +6,7 @@
     <title>کلمه‌چین ۵ حرفی | @chalbazi</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="score-manager.js?v=3"></script>
-    <script src="wordle-words.js?v=2"></script>
+    <script src="wordle-words.js?v=4"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;900&display=swap');
 
@@ -94,7 +94,7 @@
 
         .top-right-btns { display: flex; gap: 5px; align-items: center; }
 
-        /* تب‌های ۳ حالته: رکوردی / کلمه روزانه / دوئل دوستان */
+        /* تب‌های ۳ حالته */
         .mode-tabs {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -115,30 +115,16 @@
             transition: all 0.14s;
         }
 
-        .m-tab.active {
-            background: linear-gradient(135deg, #53A548, #16A34A);
-            border-color: #86EFAC;
-            color: #FFFFFF;
-        }
-
-        .m-tab.daily-active {
-            background: linear-gradient(135deg, #0284C7, #38BDF8);
-            border-color: #BAE6FD;
-            color: #FFFFFF;
-        }
-
-        .m-tab.duel-active {
-            background: linear-gradient(135deg, #8B5CF6, #EC4899);
-            border-color: #F5D0FE;
-            color: #FFFFFF;
-        }
+        .m-tab.active { background: linear-gradient(135deg, #53A548, #16A34A); border-color: #86EFAC; color: #FFFFFF; }
+        .m-tab.daily-active { background: linear-gradient(135deg, #0284C7, #38BDF8); border-color: #BAE6FD; color: #FFFFFF; }
+        .m-tab.duel-active { background: linear-gradient(135deg, #8B5CF6, #EC4899); border-color: #F5D0FE; color: #FFFFFF; }
 
         /* نوار وضعیت حالت روزانه یا دوئل */
         .sub-banner {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
-            padding: 5px 10px;
+            padding: 4px 9px;
             font-size: 11px;
             font-weight: 700;
             color: #E4E4E7;
@@ -147,7 +133,7 @@
             align-items: center;
             gap: 6px;
             flex-shrink: 0;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
 
         .mini-pill-btn {
@@ -161,6 +147,47 @@
             cursor: pointer;
             flex-shrink: 0;
         }
+
+        /* رادار زنده رقیب‌ها در حالت دوئل گروهی */
+        .duel-radar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 2px 0 4px;
+            flex-shrink: 0;
+            scrollbar-width: none;
+        }
+        .duel-radar::-webkit-scrollbar { display: none; }
+
+        .rival-chip {
+            background: #1E1E22;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            border-radius: 10px;
+            padding: 4px 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #F4F4F5;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .rival-chip.won { border-color: #4ADE80; background: rgba(22, 163, 74, 0.22); }
+        .rival-chip.lost { border-color: #F87171; background: rgba(239, 68, 68, 0.16); opacity: 0.8; }
+
+        .lights-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            direction: ltr;
+            font-weight: 900;
+            font-size: 10px;
+        }
+        .l-g { color: #4ADE80; }
+        .l-y { color: #FBBF24; }
+        .l-r { color: #F87171; }
 
         .toast {
             position: fixed;
@@ -183,14 +210,14 @@
 
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* جدول ۶ در ۵ */
+        /* جدول ۶ در ۵ + ستون رقیب‌ها کنار هر ردیف در حالت دوئل */
         .board-wrap {
             flex: 1;
             min-height: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 3px 0;
+            padding: 2px 0;
         }
 
         .board {
@@ -202,11 +229,83 @@
             max-height: 100%;
         }
 
+        .board.duel-layout {
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: auto;
+            height: min(295px, calc(100dvh - 340px));
+        }
+
+        .board-row-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+        }
+
         .board-row {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 5px;
             direction: rtl;
+            flex: 1;
+            height: 100%;
+        }
+
+        .row-rival-slot {
+            display: none;
+            width: 112px;
+            height: 100%;
+            flex-shrink: 0;
+            flex-direction: column;
+            justify-content: center;
+            align-items: stretch;
+            gap: 2px;
+        }
+
+        .board.duel-layout .row-rival-slot {
+            display: flex;
+        }
+
+        .row-rival-badge {
+            background: rgba(39, 39, 42, 0.92);
+            border: 1px solid rgba(167, 139, 250, 0.45);
+            border-radius: 9px;
+            padding: 3px 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.25;
+            overflow: hidden;
+        }
+
+        .row-rival-badge.won {
+            border-color: #4ADE80;
+            background: rgba(22, 163, 74, 0.25);
+        }
+
+        .row-rival-name {
+            font-size: 10px;
+            font-weight: 900;
+            color: #F4F4F5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .more-pill {
+            background: #8B5CF6;
+            color: #fff;
+            border-radius: 6px;
+            padding: 0 4px;
+            font-size: 9px;
+            flex-shrink: 0;
         }
 
         .tile {
@@ -216,29 +315,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(19px, 5.2vw, 26px);
+            font-size: clamp(18px, 4.8vw, 25px);
             font-weight: 900;
             color: #FFFFFF;
             position: relative;
             transition: transform 0.12s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
-        .tile.filled {
-            background: #3A3A3C;
-            border-color: #71717A;
-            animation: popTile 0.12s ease;
-        }
-
-        .tile.hint-ghost::after {
-            content: attr(data-hint);
-            position: absolute;
-            color: rgba(236, 72, 153, 0.6);
-            font-size: clamp(18px, 4.8vw, 23px);
-            pointer-events: none;
-        }
-
+        .tile.filled { background: #3A3A3C; border-color: #71717A; animation: popTile 0.12s ease; }
+        .tile.hint-ghost::after { content: attr(data-hint); position: absolute; color: rgba(236, 72, 153, 0.6); font-size: clamp(17px, 4.5vw, 22px); pointer-events: none; }
         .tile.filled.hint-ghost::after { content: ''; }
-
         .tile.correct { background: #53A548; border-color: #53A548; color: #FFFFFF; }
         .tile.present { background: #E5A024; border-color: #E5A024; color: #FFFFFF; }
         .tile.absent { background: #3A3A3C; border-color: #3A3A3C; color: #E4E4E7; }
@@ -251,27 +337,14 @@
         @keyframes winBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px) scale(1.05); } 70% { transform: translateY(2px); } }
         @keyframes shakeRow { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
 
-        /* کیبورد ۲۱ حرفی پویا و خوش‌دست */
-        .keyboard {
-            direction: ltr;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            padding: 4px 2px 6px;
-            flex-shrink: 0;
-        }
-
-        .kb-row {
-            display: flex;
-            justify-content: center;
-            gap: 5px;
-            width: 100%;
-        }
+        /* کیبورد ۲۱ حرفی پویا */
+        .keyboard { direction: ltr; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px 6px; flex-shrink: 0; }
+        .kb-row { display: flex; justify-content: center; gap: 5px; width: 100%; }
 
         .key-btn {
             flex: 1;
             max-width: 52px;
-            height: 45px;
+            height: 44px;
             border: none;
             border-radius: 10px;
             background: #9E9B95;
@@ -287,31 +360,17 @@
         }
 
         .key-btn:active { transform: scale(0.92); }
-        .key-btn.backspace {
-            flex: 1.35;
-            max-width: 68px;
-            background: #787570;
-            font-size: 19px;
-        }
-
+        .key-btn.backspace { flex: 1.35; max-width: 68px; background: #787570; font-size: 19px; }
         .key-btn.correct { background: #53A548; color: #fff; }
         .key-btn.present { background: #E5A024; color: #fff; }
         .key-btn.absent { background: #3A3A3C; color: #A1A1AA; }
 
-        /* ردیف پایینی: دکمه بزرگ ثبت + راهنما */
-        .bottom-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 2px 8px 2px;
-            flex-shrink: 0;
-        }
+        .bottom-actions { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 2px 8px 2px; flex-shrink: 0; }
 
         .submit-btn {
             flex: 1;
             max-width: 275px;
-            height: 48px;
+            height: 46px;
             border: none;
             border-radius: 999px;
             background: #9E9B95;
@@ -322,23 +381,18 @@
             transition: transform 0.08s, background 0.2s, color 0.2s;
         }
 
-        .submit-btn.ready {
-            background: linear-gradient(135deg, #53A548, #3D8B34);
-            color: #FFFFFF;
-            box-shadow: 0 6px 18px rgba(83, 165, 72, 0.4);
-        }
-
+        .submit-btn.ready { background: linear-gradient(135deg, #53A548, #3D8B34); color: #FFFFFF; box-shadow: 0 6px 18px rgba(83, 165, 72, 0.4); }
         .submit-btn:active { transform: scale(0.96); }
 
         .hint-btn {
             position: relative;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             border: none;
             background: linear-gradient(135deg, #EC4899, #DB2777);
             color: #FFFFFF;
-            font-size: 23px;
+            font-size: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -367,168 +421,37 @@
         }
 
         /* مودال‌ها */
-        .overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.84);
-            backdrop-filter: blur(6px);
-            z-index: 120;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-card {
-            width: 100%;
-            max-width: 375px;
-            background: #1C1C1E;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 24px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-            max-height: 90dvh;
-            overflow-y: auto;
-        }
-
-        .pill {
-            display: inline-block;
-            background: linear-gradient(135deg, #53A548, #10B981);
-            padding: 4px 14px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: 900;
-            margin-bottom: 6px;
-        }
-
-        .genius-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #F59E0B, #EA580C);
-            color: #FFFBEB;
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 900;
-            margin-top: 4px;
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-        }
-
-        .answer-reveal {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin: 12px 0;
-            direction: rtl;
-        }
-
-        .ans-box {
-            width: 42px;
-            height: 44px;
-            border-radius: 10px;
-            background: #53A548;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .modal-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin: 10px 0 14px;
-        }
-
+        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(6px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .modal-card { width: 100%; max-width: 375px; background: #1C1C1E; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 24px; padding: 20px; text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); max-height: 90dvh; overflow-y: auto; }
+        .pill { display: inline-block; background: linear-gradient(135deg, #53A548, #10B981); padding: 4px 14px; border-radius: 14px; font-size: 12px; font-weight: 900; margin-bottom: 6px; }
+        .genius-badge { display: inline-block; background: linear-gradient(135deg, #F59E0B, #EA580C); color: #FFFBEB; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 900; margin-top: 4px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
+        .answer-reveal { display: flex; justify-content: center; gap: 6px; margin: 12px 0; direction: rtl; }
+        .ans-box { width: 42px; height: 44px; border-radius: 10px; background: #53A548; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: #fff; }
+        .modal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
         .m-stat { background: #27272A; border-radius: 12px; padding: 8px 4px; }
         .m-stat-val { font-size: 18px; font-weight: 900; color: #FDE047; }
         .m-stat-lbl { font-size: 10px; color: #A1A1AA; margin-top: 2px; }
-
-        .btn-main {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 14px;
-            font-size: 14px;
-            font-weight: 900;
-            cursor: pointer;
-            color: #fff;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
+        .btn-main { width: 100%; padding: 12px; border: none; border-radius: 14px; font-size: 14px; font-weight: 900; cursor: pointer; color: #fff; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .btn-main:active { transform: scale(0.97); }
         .btn-green { background: linear-gradient(135deg, #53A548, #3D8B34); }
         .btn-purple { background: linear-gradient(135deg, #8B5CF6, #EC4899); }
         .btn-blue { background: linear-gradient(135deg, #0288D1, #38BDF8); }
         .btn-gray { background: #3A3A3C; }
-
         .join-row { display: flex; gap: 6px; margin-top: 8px; }
-        .code-input {
-            flex: 1;
-            background: #121213;
-            border: 1.5px solid #8B5CF6;
-            border-radius: 12px;
-            padding: 9px;
-            color: #fff;
-            font-size: 14px;
-            font-weight: 900;
-            text-align: center;
-            letter-spacing: 3px;
-            outline: none;
-            direction: ltr;
-            user-select: text;
-            -webkit-user-select: text;
-        }
-
-        .lb-list {
-            background: #141416;
-            border-radius: 14px;
-            padding: 8px 10px;
-            max-height: 220px;
-            overflow-y: auto;
-            margin: 10px 0 12px;
-            text-align: right;
-        }
-
-        .lb-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 7px 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            font-size: 12px;
-        }
-
+        .code-input { flex: 1; background: #121213; border: 1.5px solid #8B5CF6; border-radius: 12px; padding: 9px; color: #fff; font-size: 14px; font-weight: 900; text-align: center; letter-spacing: 3px; outline: none; direction: ltr; user-select: text; -webkit-user-select: text; }
+        .lb-list { background: #141416; border-radius: 14px; padding: 8px 10px; max-height: 220px; overflow-y: auto; margin: 10px 0 12px; text-align: right; }
+        .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; }
         .lb-row:last-child { border-bottom: none; }
         .lb-row.me { background: rgba(83, 165, 72, 0.22); border-radius: 8px; }
-
-        .rules-box {
-            text-align: right;
-            font-size: 12px;
-            color: #D4D4D8;
-            line-height: 1.85;
-            background: #141416;
-            border-radius: 14px;
-            padding: 12px;
-            margin: 10px 0 14px;
-        }
-
+        .rules-box { text-align: right; font-size: 12px; color: #D4D4D8; line-height: 1.85; background: #141416; border-radius: 14px; padding: 12px; margin: 10px 0 14px; }
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
 <div class="app">
-    <!-- نوار بالا -->
     <div class="top-bar">
         <a href="index.html" class="nav-circle" onclick="return goBackLobby(event)" title="بازگشت به لابی">›</a>
-
         <div class="streaks-group">
             <div class="streak-box">
                 <div class="streak-lbl">برد پیاپی</div>
@@ -539,35 +462,32 @@
                 <div class="streak-num best" id="best-streak">0</div>
             </div>
         </div>
-
         <div class="top-right-btns">
             <button class="nav-circle" style="font-size:16px;" onclick="openLeaderboard()" title="جدول رکوردها">🏆</button>
             <button class="nav-circle" style="font-size:15px;" onclick="openHelp()" title="راهنما">؟</button>
         </div>
     </div>
 
-    <!-- تب‌های ۳ حالته -->
     <div class="mode-tabs">
         <button id="mtab-endless" class="m-tab active" onclick="switchMode('endless')">🔥 رکوردی</button>
         <button id="mtab-daily" class="m-tab" onclick="switchMode('daily')">📅 کلمه امروز</button>
         <button id="mtab-duel" class="m-tab" onclick="openDuelSetup()">👥 دوئل گروهی</button>
     </div>
 
-    <!-- نوار وضعیت کلمه امروز یا دوئل دوستان -->
     <div id="sub-banner" class="sub-banner hidden">
         <span id="sub-banner-text"></span>
         <button id="sub-banner-btn" class="mini-pill-btn hidden" onclick="shareDuelInvite()">📤 ارسال به گروه</button>
     </div>
 
-    <!-- جدول ۶×۵ -->
+    <!-- نوار رادار زنده رقیب‌ها (فقط در حالت دوئل) -->
+    <div id="duel-radar" class="duel-radar hidden"></div>
+
     <div class="board-wrap">
         <div class="board" id="board"></div>
     </div>
 
-    <!-- کیبورد ۲۱ حرفی پویا -->
     <div class="keyboard" id="keyboard"></div>
 
-    <!-- دکمه ثبت + راهنما -->
     <div class="bottom-actions">
         <button class="submit-btn" id="submit-btn" onclick="submitGuess()">ثبت کلمه</button>
         <button class="hint-btn" id="hint-btn" onclick="useHint()" title="راهنمای حرف">
@@ -582,10 +502,10 @@
 <!-- مودال راه‌اندازی دوئل گروهی -->
 <div id="duel-setup-modal" class="overlay hidden" onclick="if(event.target===this) closeModal('duel-setup-modal')">
     <div class="modal-card">
-        <div class="pill" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">👥 دوئل ۵ حرفی در گروه</div>
-        <h2 style="margin: 4px 0; font-size: 18px;">رقابت سر یک کلمه مشترک</h2>
+        <div class="pill" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">👥 دوئل زنده ۵ حرفی در گروه</div>
+        <h2 style="margin: 4px 0; font-size: 18px;">رقابت لحظه‌ای سر یک کلمه</h2>
         <p style="font-size: 12px; color: #A1A1AA; margin: 4px 0 12px; line-height: 1.7;">
-            اتاق بساز و لینک را در گروه بفرست؛ هر کس با تعداد حدس کمتر و زمان سریع‌تر کلمه را پیدا کند برنده دوئل است!
+            اتاق بساز و لینک را در گروه بفرست؛ موقع بازی به صورت <strong>زنده</strong> کنار هر ردیف می‌بینی بقیه رقیب‌ها روی چه ردیفی هستند و چند چراغ 🟢 سبز و 🟡 زرد گرفته‌اند!
         </p>
 
         <button id="create-duel-btn" class="btn-main btn-purple" onclick="createDuelRoom()">🚀 ساخت دوئل و ارسال به گروه</button>
@@ -624,7 +544,6 @@
             </div>
         </div>
 
-        <!-- جدول نتایج دوئل (فقط در حالت دوئل) -->
         <div id="duel-results-box" class="lb-list hidden" style="max-height:140px;"></div>
 
         <button id="next-round-btn" class="btn-main btn-green" onclick="handleNextAction()">▶ مرحله بعدی</button>
@@ -649,10 +568,9 @@
         <div class="pill" style="background: linear-gradient(135deg, #E5A024, #D97706);">📖 روش بازی کلمه‌چین</div>
         <div class="rules-box">
             🔹 در <strong>۶ تلاش</strong> باید کلمه <strong>۵ حرفی مفرد و مستقل فارسی</strong> را حدس بزنی.<br>
-            🔹 <strong>کیبورد هوشمند ۲۱ حرفی:</strong> در هر دست ۱۰ حرف غیرمرتبط از کیبورد حذف می‌شوند تا کلیدها بزرگ و خوش‌دست باشند، بدون اینکه هیچ کلمه‌ای از فارسی خط بخورد!<br>
             🔹 🟩 <strong>سبز:</strong> حرف و جای درست | 🟨 <strong>زرد:</strong> حرف درست در جای اشتباه | ⬛ <strong>خاکستری:</strong> ناموجود.<br>
-            🔹 🧠 <strong>نشان نابغه:</strong> اگر بدون استفاده از لامپ راهنما 💡 در تلاش ۱ تا ۳ کلمه را پیدا کنی، امتیازت <strong>دو برابر</strong> می‌شود!<br>
-            🔹 📅 <strong>کلمه امروز:</strong> یک کلمه مشترک برای کل اعضای کانال در امروز.
+            🔹 👥 <strong>دوئل زنده گروهی:</strong> کنار هر ردیف و بالای صفحه به صورت زنده می‌بینی رقیب‌ها روی کدام ردیف هستند و چند چراغ 🟢 سبز، 🟡 زرد و 🔴 غلط گرفته‌اند!<br>
+            🔹 🧠 <strong>نشان نابغه:</strong> حل بدون راهنما در تلاش ۱ تا ۳ = <strong>امتیاز ×۲</strong>.
         </div>
         <button class="btn-main btn-green" style="margin-bottom:0;" onclick="closeModal('help-modal')">متوجه شدم ✓</button>
     </div>
@@ -669,6 +587,7 @@
     function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ''; } catch (e) { return ''; } }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
     function goBackLobby(ev) {
         if (ev) ev.preventDefault();
@@ -678,11 +597,7 @@
 
     var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
     if (tg) {
-        try {
-            tg.ready();
-            tg.expand();
-            if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
-        } catch (e) {}
+        try { tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
     }
 
     var user = { id: 'u_guest', name: 'بازیکن چالبازی' };
@@ -701,10 +616,7 @@
             .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/آ/g, 'ا').replace(/أ/g, 'ا').replace(/إ/g, 'ا').replace(/ة/g, 'ه');
     };
     var standaloneCheckFn = window.isStandalonePersianWord || function() { return true; };
-
-    function isExactFivePersian(w) {
-        return typeof w === 'string' && w.length === 5 && STRICT_FIVE_RE.test(w);
-    }
+    function isExactFivePersian(w) { return typeof w === 'string' && w.length === 5 && STRICT_FIVE_RE.test(w); }
 
     // ==================== افکت صوتی ====================
     var audioCtx = null;
@@ -746,23 +658,17 @@
         }
     }
 
-    // ==================== بانک کلمات هدف (تضمین دقیق ۵ حرفی) و دیکشنری حدس ====================
-    var FALLBACK_FIVE = ["ستاره","باران","پرنده","لبخند","پنجره","الماس","فانوس","پاییز","جنگل"];
+    // ==================== بانک کلمات هدف (تضمین دقیق ۵ حرفی) ====================
+    var FALLBACK_FIVE = ["ستاره","باران","پرنده","لبخند","پنجره","الماس","فانوس","پاییز","جنگل","مهتاب","طوفان","جزیره","کبوتر","گنجشک","یاقوت"];
     var RAW_POOL = (typeof WORDLE_TARGET_WORDS !== 'undefined' && Array.isArray(WORDLE_TARGET_WORDS) && WORDLE_TARGET_WORDS.length > 0)
         ? WORDLE_TARGET_WORDS
         : FALLBACK_FIVE;
 
     var TARGET_POOL = Array.from(new Set(
-        RAW_POOL
-            .map(function(w) { return normalizeFn(w); })
-            .filter(function(w) {
-                return isExactFivePersian(w) && standaloneCheckFn(w);
-            })
+        RAW_POOL.map(function(w) { return normalizeFn(w); })
+            .filter(function(w) { return isExactFivePersian(w) && standaloneCheckFn(w); })
     ));
-
-    if (TARGET_POOL.length === 0) {
-        TARGET_POOL = FALLBACK_FIVE.slice();
-    }
+    if (TARGET_POOL.length === 0) TARGET_POOL = FALLBACK_FIVE.slice();
 
     var VALID_GUESS_SET = new Set(TARGET_POOL);
 
@@ -775,9 +681,7 @@
                 if (typeof BIG_PERSIAN_DICT !== 'undefined' && Array.isArray(BIG_PERSIAN_DICT)) {
                     for (var i = 0; i < BIG_PERSIAN_DICT.length; i++) {
                         var nw = normalizeFn(BIG_PERSIAN_DICT[i]);
-                        if (isExactFivePersian(nw) && standaloneCheckFn(nw)) {
-                            VALID_GUESS_SET.add(nw);
-                        }
+                        if (isExactFivePersian(nw) && standaloneCheckFn(nw)) VALID_GUESS_SET.add(nw);
                     }
                 }
             } catch (e) {}
@@ -785,14 +689,18 @@
         document.head.appendChild(s);
     })();
 
-    // ==================== ساخت جدول ۶×۵ ====================
+    // ==================== ساخت جدول ۶×۵ با جایگاه رقیب‌ها کنار هر ردیف ====================
     var ROWS = 6;
     var COLS = 5;
     var boardEl = document.getElementById('board');
     var rowEls = [];
+    var rowRivalSlots = [];
     var tileEls = [];
 
     for (var r = 0; r < ROWS; r++) {
+        var wrapDiv = document.createElement('div');
+        wrapDiv.className = 'board-row-wrap';
+
         var rDiv = document.createElement('div');
         rDiv.className = 'board-row';
         var rowTiles = [];
@@ -802,8 +710,16 @@
             rDiv.appendChild(tDiv);
             rowTiles.push(tDiv);
         }
-        boardEl.appendChild(rDiv);
+
+        var rivalSlot = document.createElement('div');
+        rivalSlot.className = 'row-rival-slot';
+
+        wrapDiv.appendChild(rDiv);
+        wrapDiv.appendChild(rivalSlot);
+        boardEl.appendChild(wrapDiv);
+
         rowEls.push(rDiv);
+        rowRivalSlots.push(rivalSlot);
         tileEls.push(rowTiles);
     }
 
@@ -844,9 +760,7 @@
         if (ALL_FA_LETTERS.length - dropped.size > 22) {
             var extraRem = ALL_FA_LETTERS.filter(function(ch) { return !mustKeep.has(ch) && !dropped.has(ch); });
             extraRem.sort(function() { return rng() - 0.5; });
-            while (ALL_FA_LETTERS.length - dropped.size > 22 && extraRem.length > 0) {
-                dropped.add(extraRem.pop());
-            }
+            while (ALL_FA_LETTERS.length - dropped.size > 22 && extraRem.length > 0) dropped.add(extraRem.pop());
         }
 
         var activeLetters = ALL_FA_LETTERS.filter(function(ch) { return !dropped.has(ch); });
@@ -882,8 +796,8 @@
         }
     }
 
-    // ==================== وضعیت بازی و حالت‌های سه‌گانه ====================
-    function storeKey(s) { return 'wf2_' + user.id + '_' + s; }
+    // ==================== وضعیت بازی + Shuffle Deck ضدتکرار ====================
+    function storeKey(s) { return 'wf3_' + user.id + '_' + s; }
 
     var curStreak = Number(safeGet(storeKey('cur'), '0')) || 0;
     var bestStreak = Number(safeGet(storeKey('best'), '0')) || 0;
@@ -892,7 +806,8 @@
     var playMode = 'endless';
     var duelRoomCode = '';
     var duelStartTime = 0;
-    var duelPollTimer = null;
+    var duelLiveTimer = null;
+    var duelResultsTimer = null;
 
     var targetWord = '';
     var currentRow = 0;
@@ -934,26 +849,31 @@
         return TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
     }
 
+    // دسته کارت بُرخورده: تا همه کلمات بانک تمام نشوند هیچ کلمه‌ای تکرار نمی‌شود
     function pickEndlessWord() {
-        var recent = [];
-        try { recent = JSON.parse(safeGet(storeKey('recent'), '[]')); } catch (e) {}
-        if (!Array.isArray(recent)) recent = [];
-        var chosen = TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
-        for (var i = 0; i < 60; i++) {
-            var cand = TARGET_POOL[Math.floor(Math.random() * TARGET_POOL.length)];
-            if (recent.indexOf(cand) === -1) { chosen = cand; break; }
+        var deck = [];
+        try { deck = JSON.parse(safeGet(storeKey('deck'), '[]')); } catch (e) {}
+        if (!Array.isArray(deck) || deck.length === 0) {
+            deck = TARGET_POOL.slice();
+            for (var i = deck.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+            }
         }
-        chosen = ensureFiveTarget(chosen);
-        recent.push(chosen);
-        if (recent.length > 90) recent = recent.slice(-90);
-        safeSet(storeKey('recent'), JSON.stringify(recent));
-        return chosen;
+        var nextWord = ensureFiveTarget(deck.pop());
+        safeSet(storeKey('deck'), JSON.stringify(deck));
+        return nextWord;
     }
 
     function pickDailyWord(dayKey) {
         var rng = seededRandom('chalbazi_daily_' + dayKey);
         var idx = Math.floor(rng() * TARGET_POOL.length);
         return ensureFiveTarget(TARGET_POOL[idx]);
+    }
+
+    function clearDuelRivalsUI() {
+        for (var r = 0; r < ROWS; r++) rowRivalSlots[r].innerHTML = '';
+        document.getElementById('duel-radar').innerHTML = '';
     }
 
     function resetBoardVisuals(wordStr, kbSeed) {
@@ -986,13 +906,18 @@
     }
 
     function switchMode(mode) {
-        clearInterval(duelPollTimer);
+        clearInterval(duelLiveTimer);
+        clearInterval(duelResultsTimer);
         closeModal('result-modal');
         playMode = mode;
 
         document.getElementById('mtab-endless').className = mode === 'endless' ? 'm-tab active' : 'm-tab';
         document.getElementById('mtab-daily').className = mode === 'daily' ? 'm-tab daily-active' : 'm-tab';
         document.getElementById('mtab-duel').className = mode === 'duel' ? 'm-tab duel-active' : 'm-tab';
+
+        boardEl.classList.toggle('duel-layout', mode === 'duel');
+        document.getElementById('duel-radar').classList.toggle('hidden', mode !== 'duel');
+        clearDuelRivalsUI();
 
         var subBar = document.getElementById('sub-banner');
         var subBtn = document.getElementById('sub-banner-btn');
@@ -1019,7 +944,7 @@
         }
     }
 
-    // ==================== دوئل دوستان در گروه ====================
+    // ==================== دوئل زنده گروهی (نمایش رقیب‌ها کنار هر ردیف) ====================
     function openDuelSetup() {
         document.getElementById('duel-err').textContent = '';
         document.getElementById('duel-setup-modal').classList.remove('hidden');
@@ -1037,6 +962,7 @@
                 word: word,
                 hostName: user.name,
                 createdAt: Date.now(),
+                live: {},
                 results: {}
             };
             await fetch(CLEAN_DB + '/wordleDuels/' + code + '.json', {
@@ -1056,18 +982,12 @@
     async function joinDuelByInput() {
         var code = document.getElementById('duel-code-input').value.trim().replace(/[^0-9]/g, '');
         var errEl = document.getElementById('duel-err');
-        if (code.length < 3) {
-            errEl.textContent = '⚠️ کد ۴ رقمی دوئل را وارد کنید.';
-            return;
-        }
+        if (code.length < 3) { errEl.textContent = '⚠️ کد ۴ رقمی دوئل را وارد کنید.'; return; }
         errEl.textContent = '⏳ در حال بررسی...';
         try {
             var res = await fetch(CLEAN_DB + '/wordleDuels/' + code + '.json');
             var data = res.ok ? await res.json() : null;
-            if (!data || !data.word) {
-                errEl.textContent = '❌ دوئلی با کد #' + code + ' پیدا نشد!';
-                return;
-            }
+            if (!data || !data.word) { errEl.textContent = '❌ دوئلی با کد #' + code + ' پیدا نشد!'; return; }
             closeModal('duel-setup-modal');
             startDuelSession(code, data.word);
         } catch (e) {
@@ -1076,7 +996,8 @@
     }
 
     function startDuelSession(code, word) {
-        clearInterval(duelPollTimer);
+        clearInterval(duelLiveTimer);
+        clearInterval(duelResultsTimer);
         playMode = 'duel';
         duelRoomCode = String(code);
         duelStartTime = Date.now();
@@ -1085,19 +1006,118 @@
         document.getElementById('mtab-daily').className = 'm-tab';
         document.getElementById('mtab-duel').className = 'm-tab duel-active';
 
+        boardEl.classList.add('duel-layout');
+        document.getElementById('duel-radar').classList.remove('hidden');
+        clearDuelRivalsUI();
+
         var subBar = document.getElementById('sub-banner');
         var subBtn = document.getElementById('sub-banner-btn');
         subBar.classList.remove('hidden');
         subBtn.classList.remove('hidden');
-        document.getElementById('sub-banner-text').textContent = '👥 دوئل گروهی #' + duelRoomCode + ' — سریع‌تر و با حدس کمتر ببر!';
+        document.getElementById('sub-banner-text').textContent = '👥 دوئل زنده #' + duelRoomCode + ' — رقیب‌ها کنار ردیف‌ها!';
 
         resetBoardVisuals(word, 'duel_kb_' + duelRoomCode);
+
+        // ثبت حضور فوری در اتاق دوئل و شروع همگام‌سازی زنده هر ۲ ثانیه
+        pushDuelLiveProgress(0, 0, 0, 0, false, false);
+        pollDuelLiveProgress();
+        duelLiveTimer = setInterval(pollDuelLiveProgress, 2000);
+    }
+
+    function pushDuelLiveProgress(rowNum, greens, yellows, reds, won, finished) {
+        if (playMode !== 'duel' || !duelRoomCode) return;
+        fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/live/' + user.id + '.json', {
+            method: 'PUT',
+            body: JSON.stringify({
+                name: user.name,
+                row: rowNum,
+                g: greens,
+                y: yellows,
+                r: reds,
+                won: !!won,
+                finished: !!finished,
+                ts: Date.now()
+            })
+        }).catch(function() {});
+    }
+
+    async function pollDuelLiveProgress() {
+        if (playMode !== 'duel' || !duelRoomCode) return;
+        try {
+            var res = await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/live.json');
+            var data = res.ok ? await res.json() : null;
+            renderLiveDuelRivals(data || {});
+        } catch (e) {}
+    }
+
+    function renderLiveDuelRivals(liveObj) {
+        var rivals = [];
+        Object.keys(liveObj).forEach(function(uid) {
+            if (uid === user.id || !liveObj[uid]) return;
+            rivals.push(Object.assign({ id: uid }, liveObj[uid]));
+        });
+
+        // مرتب‌سازی: برنده‌ها بالا، بعد بیشترین چراغ سبز، بعد ردیف بالاتر
+        rivals.sort(function(a, b) {
+            if (a.won !== b.won) return a.won ? -1 : 1;
+            if ((b.g || 0) !== (a.g || 0)) return (b.g || 0) - (a.g || 0);
+            return (b.row || 0) - (a.row || 0);
+        });
+
+        // ۱. نوار رادار زنده بالای جدول
+        var radarEl = document.getElementById('duel-radar');
+        if (rivals.length === 0) {
+            radarEl.innerHTML = '<div class="rival-chip" style="opacity:0.75;">⏳ منتظر ورود رقیب‌ها از لینک گروه...</div>';
+        } else {
+            var rHtml = '';
+            for (var i = 0; i < rivals.length; i++) {
+                var p = rivals[i];
+                var shortName = esc((p.name || 'بازیکن').split(' ')[0]);
+                var cls = 'rival-chip' + (p.won ? ' won' : (p.finished ? ' lost' : ''));
+                var statusTxt = p.won
+                    ? ('🏆 برد در ' + p.row)
+                    : (p.row > 0
+                        ? ('ردیف ' + p.row + ' <span class="lights-mini"><span class="l-g">🟢' + (p.g || 0) + '</span><span class="l-y">🟡' + (p.y || 0) + '</span><span class="l-r">🔴' + (p.r || 0) + '</span></span>')
+                        : 'در حال فکر...');
+                rHtml += '<div class="' + cls + '"><span>' + shortName + ':</span>' + statusTxt + '</div>';
+            }
+            radarEl.innerHTML = rHtml;
+        }
+
+        // ۲. نمایش دقیق اسم و چراغ‌های هر رقیب کنار همان ردیفی که در آن قرار دارد (ردیف ۱ تا ۶)
+        var byRow = [[], [], [], [], [], []];
+        for (var k = 0; k < rivals.length; k++) {
+            var rv = rivals[k];
+            if (rv.row >= 1 && rv.row <= 6) {
+                byRow[rv.row - 1].push(rv);
+            }
+        }
+
+        for (var rowIdx = 0; rowIdx < ROWS; rowIdx++) {
+            var slot = rowRivalSlots[rowIdx];
+            var list = byRow[rowIdx];
+            if (list.length === 0) {
+                slot.innerHTML = '';
+                continue;
+            }
+            var top = list[0];
+            var sName = esc((top.name || 'بازیکن').split(' ')[0]);
+            var extraBadge = list.length > 1 ? ('<span class="more-pill">+' + (list.length - 1) + '</span>') : '';
+            var lightsHtml = top.won
+                ? '<span class="l-g" style="font-size:10px; font-weight:900;">🏆 برنده شد!</span>'
+                : ('<div class="lights-mini"><span class="l-g">🟢' + (top.g || 0) + '</span><span class="l-y">🟡' + (top.y || 0) + '</span><span class="l-r">🔴' + (top.r || 0) + '</span></div>');
+
+            slot.innerHTML = '<div class="row-rival-badge' + (top.won ? ' won' : '') + '">'
+                + '<div class="row-rival-name"><span>' + sName + '</span>' + extraBadge + '</div>'
+                + lightsHtml
+                + '</div>';
+        }
     }
 
     function shareDuelInvite() {
         if (!duelRoomCode) return;
         var link = BOT_MINIAPP_URL + '?startapp=wordle_' + duelRoomCode;
-        var text = '🟩 ' + user.name + ' چالش «کلمه‌چین ۵ حرفی» رو شروع کرد!\nبیاین سر همین کلمه رقابت کنیم ببینیم کی با حدس کمتر پیداش می‌کنه 👇\n(کد دوئل: ' + duelRoomCode + ')';
+        var text = '🟩 ' + user.name + ' دوئل زنده «کلمه‌چین ۵ حرفی» رو شروع کرد!\nبیاین سر همین کلمه رقابت کنیم و لحظه‌ای چراغ‌های هم رو ببینیم 👇\n(کد دوئل: ' + duelRoomCode + ')';
         var url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text);
         if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
         else window.open(url, '_blank');
@@ -1150,18 +1170,12 @@
 
     function useHint() {
         if (gameOver || isAnimating) return;
-        if (hintsLeft <= 0) {
-            showToast('راهنمای این دست استفاده شده!');
-            return;
-        }
+        if (hintsLeft <= 0) { showToast('راهنمای این دست استفاده شده!'); return; }
         var candidates = [];
         for (var i = 0; i < COLS; i++) {
             if (!lockedGreen[i] && !hintedIndices[i]) candidates.push(i);
         }
-        if (candidates.length === 0) {
-            showToast('همه حروف قبلاً مشخص شده‌اند!');
-            return;
-        }
+        if (candidates.length === 0) { showToast('همه حروف قبلاً مشخص شده‌اند!'); return; }
         var idx = candidates[Math.floor(Math.random() * candidates.length)];
         var ch = targetWord[idx];
         hintsLeft--;
@@ -1172,7 +1186,6 @@
         setKeyColor(ch, 3);
         playSound('hint');
         if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-
         var ordinals = ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم'];
         showToast('💡 حرف ' + ordinals[idx] + ' این کلمه «' + ch + '» است!');
     }
@@ -1222,10 +1235,7 @@
 
     function submitGuess() {
         if (gameOver || isAnimating) return;
-        if (currentGuess.length < COLS) {
-            shakeCurrentRow('کلمه باید ۵ حرفی باشد!');
-            return;
-        }
+        if (currentGuess.length < COLS) { shakeCurrentRow('کلمه باید ۵ حرفی باشد!'); return; }
 
         var guessWord = normalizeFn(currentGuess.join(''));
         if (!standaloneCheckFn(guessWord) && guessWord !== targetWord) {
@@ -1245,6 +1255,21 @@
         var rowIdx = currentRow;
         var guessCopy = currentGuess.slice();
 
+        var gCount = 0, yCount = 0, rCount = 0;
+        for (var e = 0; e < COLS; e++) {
+            if (evalRes[e] === 'correct') gCount++;
+            else if (evalRes[e] === 'present') yCount++;
+            else rCount++;
+        }
+
+        var didWin = (guessWord === targetWord);
+        var isLastRow = (rowIdx + 1 >= ROWS);
+
+        // ارسال فوری وضعیت ردیف و چراغ‌ها به اتاق دوئل گروهی
+        if (playMode === 'duel') {
+            pushDuelLiveProgress(rowIdx + 1, gCount, yCount, rCount, didWin, didWin || isLastRow);
+        }
+
         for (var c = 0; c < COLS; c++) {
             (function(col) {
                 setTimeout(function() {
@@ -1259,8 +1284,6 @@
             })(c);
         }
 
-        var didWin = (guessWord === targetWord);
-
         setTimeout(function() {
             isAnimating = false;
 
@@ -1272,7 +1295,6 @@
 
                 var rowPoints = [60, 50, 40, 30, 25, 20];
                 var basePts = rowPoints[rowIdx] || 20;
-
                 isGeniusWin = (!usedHintThisRound && rowIdx <= 2);
                 if (isGeniusWin) basePts *= 2;
 
@@ -1282,18 +1304,14 @@
                     if (curStreak > bestStreak) bestStreak = curStreak;
                     saveLocalAndRemoteStats();
                     lastEarnedPts = basePts + Math.min(30, (curStreak - 1) * 5);
-                    if (window.ChalbaziScore) {
-                        ChalbaziScore.addScore(lastEarnedPts, 'wordle-fa', 'wf_' + Date.now());
-                    }
+                    if (window.ChalbaziScore) ChalbaziScore.addScore(lastEarnedPts, 'wordle-fa', 'wf_' + Date.now());
                 } else if (playMode === 'daily') {
                     var dayKey = getTodayIranKey();
                     lastEarnedPts = basePts + 25;
                     safeSet(storeKey('daily_' + dayKey), JSON.stringify({
                         done: true, won: true, tries: rowIdx + 1, earned: lastEarnedPts, results: guessResults
                     }));
-                    if (window.ChalbaziScore) {
-                        ChalbaziScore.addScore(lastEarnedPts, 'wordle-daily', 'wfd_' + dayKey);
-                    }
+                    if (window.ChalbaziScore) ChalbaziScore.addScore(lastEarnedPts, 'wordle-daily', 'wfd_' + dayKey);
                 } else if (playMode === 'duel') {
                     lastEarnedPts = basePts;
                     submitDuelScore(true, rowIdx + 1);
@@ -1337,16 +1355,10 @@
         try {
             await fetch(CLEAN_DB + '/wordleDuels/' + duelRoomCode + '/results/' + user.id + '.json', {
                 method: 'PUT',
-                body: JSON.stringify({
-                    name: user.name,
-                    won: won,
-                    tries: tries,
-                    seconds: elapsedSec,
-                    ts: Date.now()
-                })
+                body: JSON.stringify({ name: user.name, won: won, tries: tries, seconds: elapsedSec, ts: Date.now() })
             });
             refreshDuelStandings();
-            duelPollTimer = setInterval(refreshDuelStandings, 3000);
+            duelResultsTimer = setInterval(refreshDuelStandings, 3000);
         } catch (e) {}
     }
 
@@ -1369,7 +1381,7 @@
                 var p = arr[i];
                 var m = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
                 var st = p.won ? (p.tries + '/6 (' + p.seconds + 'ث)') : 'ناموفق';
-                html += '<div class="lb-row' + (p.id === user.id ? ' me' : '') + '"><span>' + m + ' ' + p.name + '</span><strong style="color:#53B848;">' + st + '</strong></div>';
+                html += '<div class="lb-row' + (p.id === user.id ? ' me' : '') + '"><span>' + m + ' ' + esc(p.name) + '</span><strong style="color:#53B848;">' + st + '</strong></div>';
             }
             box.innerHTML = html;
             box.classList.remove('hidden');
@@ -1384,13 +1396,7 @@
 
         fetch(WORDLE_BOARD_PATH + '/' + user.id + '.json', {
             method: 'PUT',
-            body: JSON.stringify({
-                name: user.name,
-                currentStreak: curStreak,
-                bestStreak: bestStreak,
-                wins: totalWins,
-                updatedAt: Date.now()
-            })
+            body: JSON.stringify({ name: user.name, currentStreak: curStreak, bestStreak: bestStreak, wins: totalWins, updatedAt: Date.now() })
         }).catch(function() {});
     }
 
@@ -1406,9 +1412,7 @@
             pill.textContent = playMode === 'daily' ? '📅 چالش امروز حل شد!' : '🎉 آفرین!';
             pill.style.background = 'linear-gradient(135deg, #53A548, #10B981)';
             title.textContent = 'در تلاش ' + tries + ' از ۶ پیداش کردی!';
-            desc.textContent = playMode === 'duel'
-                ? 'نتیجه‌ات در جدول دوئل گروهی ثبت شد!'
-                : 'امتیاز این دست در لیدربورد کل @chalbazi ثبت شد.';
+            desc.textContent = playMode === 'duel' ? 'نتیجه‌ات در جدول دوئل گروهی ثبت شد!' : 'امتیاز این دست در لیدربورد کل @chalbazi ثبت شد.';
         } else {
             pill.textContent = '😔 فرصت تمام شد';
             pill.style.background = 'linear-gradient(135deg, #EF4444, #B91C1C)';
@@ -1430,15 +1434,9 @@
     }
 
     function handleNextAction() {
-        if (playMode === 'daily') {
-            switchMode('endless');
-        } else if (playMode === 'duel') {
-            closeModal('result-modal');
-            openDuelSetup();
-        } else {
-            closeModal('result-modal');
-            resetBoardVisuals(pickEndlessWord(), '');
-        }
+        if (playMode === 'daily') switchMode('endless');
+        else if (playMode === 'duel') { closeModal('result-modal'); openDuelSetup(); }
+        else { closeModal('result-modal'); resetBoardVisuals(pickEndlessWord(), ''); }
     }
 
     function shareWordleResult() {
@@ -1455,7 +1453,6 @@
         var headerLine = playMode === 'daily'
             ? ('📅 کلمه امروز @chalbazi (' + getTodayIranKey() + ')')
             : (playMode === 'duel' ? ('👥 دوئل کلمه‌چین #' + duelRoomCode) : ('🟩 کلمه‌چین ۵ حرفی @chalbazi (برد پیاپی: ' + curStreak + ')'));
-
         var text = headerLine + '\n' + (isGeniusWin ? '🧠 نشان نابغه گرفتم!\n\n' : '\n') + lines.join('\n') + '\n\nمی‌تونی رکورد منو بزنی؟ 👇';
         var url = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(text);
         if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
@@ -1470,27 +1467,19 @@
         fetch(WORDLE_BOARD_PATH + '.json')
             .then(function(r) { return r.ok ? r.json() : null; })
             .then(function(data) {
-                if (!data) {
-                    listEl.innerHTML = '<div style="text-align:center; padding:14px; color:#A1A1AA;">هنوز رکوردی ثبت نشده؛ اولین نفر باش! 🏆</div>';
-                    return;
-                }
+                if (!data) { listEl.innerHTML = '<div style="text-align:center; padding:14px; color:#A1A1AA;">هنوز رکوردی ثبت نشده؛ اولین نفر باش! 🏆</div>'; return; }
                 var arr = [];
                 Object.keys(data).forEach(function(id) {
                     var item = data[id];
-                    if (item && (item.bestStreak > 0 || item.wins > 0)) {
-                        arr.push({ id: id, name: item.name || 'بازیکن', best: item.bestStreak || 0, wins: item.wins || 0 });
-                    }
+                    if (item && (item.bestStreak > 0 || item.wins > 0)) arr.push({ id: id, name: item.name || 'بازیکن', best: item.bestStreak || 0, wins: item.wins || 0 });
                 });
                 arr.sort(function(a, b) { return b.best !== a.best ? b.best - a.best : b.wins - a.wins; });
-                if (arr.length === 0) {
-                    listEl.innerHTML = '<div style="text-align:center; padding:14px; color:#A1A1AA;">هنوز بردی ثبت نشده!</div>';
-                    return;
-                }
+                if (arr.length === 0) { listEl.innerHTML = '<div style="text-align:center; padding:14px; color:#A1A1AA;">هنوز بردی ثبت نشده!</div>'; return; }
                 var html = '';
                 for (var i = 0; i < Math.min(20, arr.length); i++) {
                     var p = arr[i];
                     var m = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
-                    html += '<div class="lb-row' + (p.id === user.id ? ' me' : '') + '"><span><strong>' + m + ' ' + p.name + '</strong> <small style="color:#A1A1AA;">(' + p.wins + ' برد)</small></span><strong style="color:#53B848;">🔥 ' + p.best + '</strong></div>';
+                    html += '<div class="lb-row' + (p.id === user.id ? ' me' : '') + '"><span><strong>' + m + ' ' + esc(p.name) + '</strong> <small style="color:#A1A1AA;">(' + p.wins + ' برد)</small></span><strong style="color:#53B848;">🔥 ' + p.best + '</strong></div>';
                 }
                 listEl.innerHTML = html;
             })
